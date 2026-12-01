@@ -130,7 +130,7 @@ export const copy = {
           "Actualización automática de precios",
           "Filtros por zona y supermercado"
         ],
-        tags: ["Astro", "React", "JavaScript", "Tailwind CSS", "Node.js", "Web Scraping"],
+        tags: ["Astro", "React", "JavaScript", "Tailwind", "Node.js", "Web Scraping"],
         image: "/projects/donde-compro.png",
         repo: "https://github.com/luciano130605/donde-comprar",
         live: "https://donde-comprar-nine.vercel.app",
@@ -148,6 +148,22 @@ export const copy = {
         image: "/projects/sensor-humedad.png",
         repo: "https://github.com/luciano130605/riego-front",
         live: "https://riego-front.vercel.app",
+      },
+      {
+        title: "Servidor web HTTP",
+        status: "Terminado",
+        kicker: "Trabajo práctico",
+        desc: "Servidor web HTTP/1.1 hecho desde cero en C# sobre sockets TCP, sin Kestrel ni HttpListener, para la materia de Redes. Atiende muchas conexiones a la vez, sirve archivos estáticos y registra cada solicitud en un log diario.",
+        points: [
+          "Una Task por conexión con async/await y Thread Pool",
+          "GET y POST, página 404 personalizada y error 405",
+          "Compresión gzip o deflate según lo que acepte el navegador",
+          "Puerto y carpeta configurables desde config.json",
+          "Logs diarios con el patrón Productor-Consumidor",
+        ],
+        tags: ["C#", ".NET", "TCP", "HTTP"],
+        image: "/projects/tp-redes.png",
+        repo: "https://github.com/luciano130605/tp-redes",
       },
       {
         title: "Che",
@@ -171,7 +187,6 @@ export const copy = {
         title: "Tecnicatura en Desarrollo de Software",
         school: "IFTS N°11",
         dates: "2024 — 2026",
-        status: "Terminada",
       },
 
     ],
@@ -199,7 +214,7 @@ export const copy = {
     skillGroups: [
       {
         label: "Frontend",
-        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"],
       },
       {
         label: "Backend",
@@ -320,7 +335,7 @@ export const copy = {
           "Filters by area and supermarket"
 
         ],
-        tags: ["Astro", "React", "JavaScript", "Tailwind CSS", "Node.js", "Web Scraping"],
+        tags: ["Astro", "React", "JavaScript", "Tailwind", "Node.js", "Web Scraping"],
         image: "/projects/donde-compro.png",
         repo: "https://github.com/luciano130605/donde-comprar",
         live: "https://donde-comprar-nine.vercel.app",
@@ -338,6 +353,22 @@ export const copy = {
         image: "/projects/sensor-humedad.png",
         repo: "https://github.com/luciano130605/riego-front",
         live: "https://riego-front.vercel.app",
+      },
+      {
+        title: "HTTP Web Server",
+        status: "Completed",
+        kicker: "Coursework",
+        desc: "HTTP/1.1 web server built from scratch in C# on top of TCP sockets, without Kestrel or HttpListener, for a Networks course. It handles many connections at once, serves static files, and records every request in a daily log.",
+        points: [
+          "One Task per connection with async/await and the Thread Pool",
+          "GET and POST, custom 404 page and 405 errors",
+          "gzip or deflate compression based on what the browser accepts",
+          "Port and folder configurable through config.json",
+          "Daily logs using the Producer-Consumer pattern",
+        ],
+        tags: ["C#", ".NET", "TCP", "HTTP"],
+        image: "/projects/tp-redes.png",
+        repo: "https://github.com/luciano130605/tp-redes",
       },
       {
         title: "Che",
@@ -360,7 +391,6 @@ export const copy = {
         title: "Software Development Technical Degree",
         school: "IFTS N°11",
         dates: "2024 — 2026",
-        status: "Completed",
       },
       {
         title: "High school, sports orientation",
@@ -393,7 +423,7 @@ export const copy = {
     skillGroups: [
       {
         label: "Frontend",
-        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind CSS"],
+        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"],
       },
       {
         label: "Backend",

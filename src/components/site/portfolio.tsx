@@ -38,7 +38,6 @@ export function Portfolio() {
       <footer className="mx-auto max-w-[1120px] px-5 sm:px-8">
         <div className="flex flex-wrap justify-between gap-2 border-t border-line py-8 text-sm text-muted">
         <span>{profile.name}</span>
-        <span>{t.footerNote}</span>
         </div>
       </footer>
     </div>

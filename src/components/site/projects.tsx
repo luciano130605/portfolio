@@ -7,11 +7,16 @@ import type { Copy } from "@/lib/data";
 type Project = Copy["projects"][number];
 
 const isLive = (status: string) => status === "En línea" || status === "Live";
+const isWip = (status: string) => status === "En desarrollo" || status === "In Development";
+const liveUrl = (project: Project) => ("live" in project ? project.live : undefined);
 
 function Status({ project }: { project: Project }) {
   return (
     <span className="inline-flex items-center gap-1.5">
-      <span aria-hidden="true" className={cn("size-1.5 rounded-full", isLive(project.status) ? "bg-live" : "bg-wip")} />
+      <span aria-hidden="true" className={cn(
+          "size-1.5 rounded-full",
+          isLive(project.status) ? "bg-live" : isWip(project.status) ? "bg-wip" : "bg-subtle",
+        )} />
       {project.status}
     </span>
   );
@@ -20,7 +25,7 @@ function Status({ project }: { project: Project }) {
 function Shot({ project, eager }: { project: Project; eager?: boolean }) {
   return (
     <a
-      href={project.live}
+      href={liveUrl(project) ?? project.repo}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={-1}
@@ -54,9 +59,11 @@ function Details({ project }: { project: Project }) {
       <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-4">
         <p className="text-sm text-subtle">{project.tags.join(", ")}</p>
         <div className="flex items-center gap-5 text-sm font-medium">
-          <a href={project.live} target="_blank" rel="noopener noreferrer" className="link">
-            {t.cta.live}
-          </a>
+          {liveUrl(project) && (
+            <a href={liveUrl(project)} target="_blank" rel="noopener noreferrer" className="link">
+              {t.cta.live}
+            </a>
+          )}
           <a href={project.repo} target="_blank" rel="noopener noreferrer" className="link">
             {t.cta.repo}
           </a>
