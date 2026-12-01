@@ -8,46 +8,41 @@ export function Hero() {
   const { t, lang } = useSite();
 
   return (
-    <section id="intro" className="pt-32 pb-16 sm:pt-40 sm:pb-24">
-      <h1 className="hero-in text-[clamp(3.2rem,10vw,7.5rem)] font-semibold leading-[0.9] tracking-[-0.05em]">
-        {profile.shortName}
-        <br />
-        {profile.lastName}
-      </h1>
+    <section id="intro" className="grid gap-10 pt-32 pb-16 sm:pt-40 sm:pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
+      <div className="hero-in">
+        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
+          <span className="inline-flex items-center gap-2">
+            <span aria-hidden="true" className="size-1.5 rounded-full bg-live" />
+            {t.available}
+          </span>
+        </p>
+        <h1 className="mt-6 font-serif text-[clamp(3.4rem,10.5vw,8.25rem)] leading-[0.88] tracking-[-0.035em]">
+          {profile.shortName}
+          <br />
+          {profile.lastName}
+        </h1>
+      </div>
 
-      <div className="hero-in-late mt-12 grid gap-8 md:mt-16 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10">
-        <dl className="space-y-3 text-sm">
-          <div>
-            <dt className="text-subtle">{t.locationLine}</dt>
-            <dd className="mt-0.5 text-muted">
-              {t.clockLabel} <Clock lang={lang} />
-            </dd>
-          </div>
-          <div className="flex items-start gap-2 text-muted">
-            <span aria-hidden="true" className="mt-[7px] size-1.5 shrink-0 rounded-full bg-live" />
-            <dd>{t.available}</dd>
-          </div>
-        </dl>
-
-        <div>
-          <p className="max-w-[30ch] text-[clamp(1.35rem,2.4vw,1.75rem)] leading-[1.3] tracking-[-0.015em]">
-            {t.introLead} <span className="text-muted">{t.intro.trim()}</span>
-          </p>
-
-          <div className="mt-9 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a href={`mailto:${profile.email}`} className="btn">
-              <Sms className="size-4" />
-              {t.cta.write}
-            </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link text-sm">
-              {t.cta.github}
-            </a>
-            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
-              {t.cta.linkedin}
-            </a>
-            <CopyEmail />
-          </div>
+      <div className="hero-in-late">
+        <p className="text-[clamp(1.1rem,1.6vw,1.3rem)] leading-relaxed">
+          {t.introLead} <span className="text-muted">{t.intro.trim()}</span>
+        </p>
+        <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
+          <a href={`mailto:${profile.email}`} className="btn">
+            <Sms className="size-4" />
+            {t.cta.write}
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link text-sm">
+            {t.cta.github}
+          </a>
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
+            {t.cta.linkedin}
+          </a>
+          <CopyEmail />
         </div>
+        <p className="mt-8 border-t border-line pt-4 text-sm text-muted">
+          {t.locationLine}, <span className="text-subtle">{t.clockLabel.toLowerCase()}</span> <Clock lang={lang} />
+        </p>
       </div>
     </section>
   );

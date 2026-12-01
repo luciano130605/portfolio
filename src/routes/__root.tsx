@@ -18,7 +18,7 @@ export const Route = createRootRoute({
         content: "Software Developer y estudiante de Desarrollo de Software en Buenos Aires, Argentina",
       },
       { name: "author", content: APP_NAME },
-      { name: "theme-color", content: "#f5f6f4" },
+      { name: "theme-color", content: "#e9ecf2" },
       { name: "robots", content: "index, follow" },
 
       { property: "og:type", content: "website" },
@@ -46,7 +46,7 @@ export const Route = createRootRoute({
         },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600&family=Newsreader:opsz,wght@6..72,400;6..72,500&display=swap",
         },
       ],
   }),

@@ -103,20 +103,6 @@ export const copy = {
         live: "https://evently-azure-six.vercel.app/",
       },
       {
-        title: "SF Symbols",
-        status: "En línea",
-        kicker: "Página web",
-        desc: "Explorador interactivo de íconos SF Symbols de Apple. Permite buscar, visualizar y comparar símbolos.",
-        points: [
-          "Exploración y búsqueda de íconos SF Symbols",
-          "Vista previa de símbolos y sus variantes",
-        ],
-        tags: ["HTML", "CSS", "JavaScript"],
-        image: "/projects/sf-symbols.png",
-        repo: "https://github.com/luciano130605/sf-symbol",
-        live: "https://sf-symbol-theta.vercel.app/",
-      },
-      {
         title: "Sanguchería QR",
         status: "En línea",
         kicker: "Página web",
@@ -184,7 +170,8 @@ export const copy = {
       {
         title: "Tecnicatura en Desarrollo de Software",
         school: "IFTS N°11",
-        dates: "2024 — Actual",
+        dates: "2024 — 2026",
+        status: "Terminada",
       },
 
     ],
@@ -305,20 +292,6 @@ export const copy = {
         live: "https://evently-azure-six.vercel.app/",
       },
       {
-        title: "SF Symbols",
-        status: "Live",
-        kicker: "Website",
-        desc: "Interactive explorer for Apple's SF Symbols icon library. Allows users to search, preview, and compare symbols and their variations.",
-        points: [
-          "SF Symbols browsing and search",
-          "Symbol previews and variant comparison",
-        ],
-        tags: ["HTML", "CSS", "JavaScript"],
-        image: "/projects/sf-symbols.png",
-        repo: "https://github.com/luciano130605/sf-symbol",
-        live: "https://sf-symbol-theta.vercel.app/",
-      },
-      {
         title: "Sanguchería QR",
         status: "Live",
         kicker: "Website",
@@ -383,7 +356,12 @@ export const copy = {
       },
     ],
     education: [
-
+      {
+        title: "Software Development Technical Degree",
+        school: "IFTS N°11",
+        dates: "2024 — 2026",
+        status: "Completed",
+      },
       {
         title: "High school, sports orientation",
         school: "Instituto Comunicaciones",

@@ -27,15 +27,19 @@ export function Portfolio() {
       <main className="mx-auto max-w-[1120px] px-5 sm:px-8">
         <Hero />
         <Projects />
-        <Education />
-        <Courses />
+        <section className="grid gap-14 border-t border-line py-14 sm:py-20 lg:grid-cols-2 lg:gap-12">
+          <Education />
+          <Courses />
+        </section>
         <Skills />
         <Contact />
       </main>
 
-      <footer className="mx-auto flex max-w-[1120px] flex-wrap justify-between gap-2 border-t border-line px-5 py-8 text-sm text-subtle sm:px-8">
+      <footer className="mx-auto max-w-[1120px] px-5 sm:px-8">
+        <div className="flex flex-wrap justify-between gap-2 border-t border-line py-8 text-sm text-muted">
         <span>{profile.name}</span>
         <span>{t.footerNote}</span>
+        </div>
       </footer>
     </div>
   );

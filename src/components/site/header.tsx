@@ -10,7 +10,7 @@ export function Header({ activeId }: { activeId: string }) {
   return (
     <header className="fixed inset-x-0 top-0 z-40 border-b border-line bg-bg/90 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1120px] items-center justify-between gap-6 px-5 sm:px-8">
-        <a href="#intro" className="text-[15px] font-semibold tracking-[-0.01em]">
+        <a href="#intro" className="font-serif text-[19px] tracking-[-0.01em]">
           {profile.name}
         </a>
 

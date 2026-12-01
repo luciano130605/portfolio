@@ -1,13 +1,21 @@
 import type { ReactNode } from "react";
+import { cn } from "@/lib/utils";
 
-export function Section({ id, title, children }: { id: string; title: string; children: ReactNode }) {
+export function Section({
+  id,
+  title,
+  children,
+  className,
+}: {
+  id: string;
+  title: string;
+  children: ReactNode;
+  className?: string;
+}) {
   return (
-    <section
-      id={id}
-      className="grid gap-6 border-t border-line py-14 sm:py-20 md:grid-cols-[180px_minmax(0,1fr)] md:gap-10"
-    >
-      <h2 className="text-[15px] font-semibold tracking-[-0.01em] md:sticky md:top-24 md:self-start">{title}</h2>
-      <div className="min-w-0">{children}</div>
+    <section id={id} className={cn("border-t border-line py-14 sm:py-20", className)}>
+      <h2 className="font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.02em]">{title}</h2>
+      <div className="mt-8 min-w-0 sm:mt-10">{children}</div>
     </section>
   );
 }
