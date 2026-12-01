@@ -2,7 +2,6 @@
 
 @theme {
   --color-bg: var(--bg);
-  --color-side: var(--side);
   --color-surface: var(--surface);
   --color-elevated: var(--raised);
   --color-fg: var(--ink);
@@ -13,86 +12,68 @@
   --color-border: var(--line);
   --color-line: var(--line);
   --color-line2: var(--line2);
-  --color-status: #71caa0;
-  --font-sans: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-display: "Geist", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "Geist Mono", ui-monospace, Menlo, monospace;
+  --color-accent: var(--accent);
+  --color-live: var(--live);
+  --color-wip: var(--wip);
+  --font-sans: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Schibsted Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: ui-monospace, Menlo, monospace;
   --shadow-border: 0 0 0 1px var(--line2);
-  --shadow-border-hover: 0 0 0 1px var(--muted);
 }
 
 :root,
-[data-theme="dark"] {
-  --bg: #0a0a0a; --side: #0c0c0c; --surface: #121212; --raised: #1b1b1b;
-  --ink: #ededed; --muted: #8c8c8c; --faint: #575757;
-  --line: rgba(255, 255, 255, 0.075); --line2: rgba(255, 255, 255, 0.15);
-  --pbg: linear-gradient(180deg, #fff, #cdcdcd); --on-accent: #0a0a0a;
-  --g1: rgba(206, 58, 160, 0.5); --g2: rgba(70, 90, 255, 0.4);
-  --blue: #7f96ff; --orange: #ff7d52; --yellow: #f5c542; --purple: #b59bff; --green: #71caa0;
-  color-scheme: dark;
-}
-
 [data-theme="light"] {
-  --bg: #f2f2f1; --side: #f7f7f6; --surface: #fff; --raised: #efefee;
-  --ink: #161616; --muted: #6a6a6a; --faint: #a5a5a5;
-  --line: rgba(0, 0, 0, 0.09); --line2: rgba(0, 0, 0, 0.17);
-  --pbg: linear-gradient(180deg, #2c2c2c, #0d0d0d); --on-accent: #fff;
-  --g1: rgba(206, 58, 160, 0.2); --g2: rgba(70, 90, 255, 0.16);
-  --blue: #3f5ce0; --orange: #d6491a; --yellow: #a67a00; --purple: #7c5ce0; --green: #2f8f63;
+  --bg: #f5f6f4; --surface: #ffffff; --raised: #eceeea;
+  --ink: #14161a; --muted: #5b6068; --faint: #8f949b;
+  --line: #dfe2dd; --line2: #c6cac4;
+  --accent: #2f5bd3; --live: #2e8b57; --wip: #c7861b;
   color-scheme: light;
 }
 
-:root {
-  --ease-smooth-out: cubic-bezier(0.22, 1, 0.36, 1);
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+[data-theme="dark"] {
+  --bg: #111318; --surface: #171a20; --raised: #1e222a;
+  --ink: #e8eaee; --muted: #9aa0aa; --faint: #6b717b;
+  --line: #252a33; --line2: #3a404b;
+  --accent: #8fb4f2; --live: #5fc08a; --wip: #e0a84a;
+  color-scheme: dark;
 }
 
 @layer base {
   html { scroll-behavior: smooth; scroll-padding-top: 5rem; -webkit-font-smoothing: antialiased; }
   body {
-    margin: 0; min-height: 100dvh; color: var(--ink); font-family: var(--font-sans);
-    background: var(--bg) radial-gradient(var(--line) 1px, transparent 1.2px) 0 0 / 22px 22px;
+    margin: 0; min-height: 100dvh; color: var(--ink); background: var(--bg);
+    font-family: var(--font-sans); font-feature-settings: "ss01", "tnum" 0;
   }
   *, *::before, *::after { border-color: var(--line); }
   button:not(:disabled), [role="button"]:not(:disabled) { cursor: pointer; }
-  ::selection { background: var(--ink); color: var(--bg); }
+  ::selection { background: var(--accent); color: var(--bg); }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
   a { color: inherit; text-decoration: none; }
-  :focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
 }
 
 @layer components {
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 20px; }
-  .glow { background: radial-gradient(120% 80% at 50% 135%, var(--g1), transparent 70%), var(--surface); }
-  .eyebrow { font: 400 12.5px var(--font-mono); color: var(--faint); }
-  .h2 { font-weight: 300; letter-spacing: -0.03em; line-height: 1.05; font-size: clamp(2rem, 5vw, 3.1rem); }
-  .dot {
-    display: inline-block; flex: none; width: 8px; height: 8px; border-radius: 50%;
-    background: var(--c, var(--muted));
-    box-shadow: 0 0 0 4px color-mix(in srgb, var(--c, var(--muted)) 16%, transparent);
+  .link {
+    text-decoration: underline; text-decoration-color: var(--line2);
+    text-decoration-thickness: 1px; text-underline-offset: 4px;
+    transition: text-decoration-color 150ms, color 150ms;
   }
-  .tag {
-    display: inline-flex; align-items: center; gap: 7px; font: 400 12.5px var(--font-mono);
-    border: 1px solid var(--line2); border-radius: 999px; padding: 3px 11px 3px 9px; color: var(--muted);
+  .link:hover { text-decoration-color: currentColor; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px;
+    border-radius: 8px; background: var(--ink); color: var(--bg);
+    font-size: 14px; font-weight: 500; transition: opacity 150ms;
   }
-  .spot { position: relative; }
-  .spot::before {
-    content: ""; position: absolute; inset: -2rem; pointer-events: none; opacity: 0; transition: opacity 0.3s;
-    background: radial-gradient(var(--line2) 1px, transparent 1.2px) 0 0 / 22px 22px;
-    -webkit-mask: radial-gradient(220px circle at var(--mx, 50%) var(--my, 30%), #000, transparent);
-    mask: radial-gradient(220px circle at var(--mx, 50%) var(--my, 30%), #000, transparent);
-  }
-  @media (hover: hover) { .spot:hover::before { opacity: 1; } }
+  .btn:hover { opacity: 0.86; }
+  .num { font-variant-numeric: tabular-nums; }
 }
 
-.reveal { animation: reveal 400ms var(--ease-smooth-out) both; }
-.reveal-d1 { animation-delay: 60ms; } .reveal-d2 { animation-delay: 120ms; }
-.reveal-d3 { animation-delay: 180ms; } .reveal-d4 { animation-delay: 240ms; } .reveal-d5 { animation-delay: 320ms; }
-@keyframes reveal { from { opacity: 0; transform: translateY(12px); filter: blur(3px); } to { opacity: 1; transform: none; filter: none; } }
+.hero-in { animation: hero-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.hero-in-late { animation: hero-in 700ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes hero-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { animation: none; }
-  .spot::before { display: none; }
+  .hero-in, .hero-in-late { animation: none; }
 }

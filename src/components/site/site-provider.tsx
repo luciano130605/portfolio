@@ -34,7 +34,7 @@ function applyLang(lang: Lang) {
 
 export function SiteProvider({ children }: { children: ReactNode }) {
   const [lang, setLangState] = useState<Lang>("es");
-  const [theme, setThemeState] = useState<Theme>("dark");
+  const [theme, setThemeState] = useState<Theme>("light");
 
   useEffect(() => {
     const storedLang = window.localStorage.getItem(LANG_KEY);

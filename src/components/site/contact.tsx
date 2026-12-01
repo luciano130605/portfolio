@@ -1,46 +1,29 @@
-import { Button } from "@/components/ui/button";
 import { profile } from "@/lib/data";
 import { CopyEmail } from "./copy-email";
+import { Section } from "./section";
 import { useSite } from "./site-provider";
-import { GH, Linkedin, Sms } from "../icons/icons";
 
 export function Contact() {
   const { t } = useSite();
   return (
-    <section id="contacto" className="border-t border-line py-16 sm:py-24">
-      <p className="eyebrow">06 — {t.sections.contacto}</p>
-
-      <div className="card glow mt-5 flex min-h-[420px] flex-col justify-between overflow-hidden p-6 sm:p-12">
-        <div>
-          <h2 className="max-w-4xl text-[clamp(2.6rem,9vw,6.5rem)] font-light leading-[0.95] tracking-[-0.05em]">{t.cta.write}</h2>
-          <a href={`mailto:${profile.email}`} className="mt-6 inline-block max-w-full break-all font-mono text-sm text-muted underline decoration-line2 underline-offset-4 transition-colors hover:text-fg sm:text-base">
-            {profile.email}
-          </a>
-        </div>
-
-        <div className="mt-12">
-          <div className="flex flex-wrap items-center gap-2.5">
-            <Button asChild>
-              <a href={`mailto:${profile.email}`}>
-                <Sms className="size-4" />
-                {t.cta.write}
-              </a>
-            </Button>
-            <CopyEmail />
-            <Button asChild variant="outline" size="icon">
-              <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label={t.cta.github}>
-                <GH className="size-[18px]" />
-              </a>
-            </Button>
-            <Button asChild variant="outline" size="icon">
-              <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label={t.cta.linkedin}>
-                <Linkedin className="size-[18px]" />
-              </a>
-            </Button>
-          </div>
-          <p className="mt-8 border-t border-line pt-5 font-mono text-[12.5px] text-subtle">{t.languages}</p>
-        </div>
+    <Section id="contacto" title={t.sections.contacto}>
+      <p className="max-w-[40ch] text-[clamp(1.2rem,2vw,1.45rem)] leading-snug text-muted">{t.contactLead}</p>
+      <a
+        href={`mailto:${profile.email}`}
+        className="link mt-6 inline-block max-w-full break-all text-[clamp(1.6rem,4.4vw,3rem)] font-semibold leading-tight tracking-[-0.035em]"
+      >
+        {profile.email}
+      </a>
+      <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3">
+        <CopyEmail />
+        <a href={profile.github} target="_blank" rel="noopener noreferrer" className="link text-sm">
+          {t.cta.github}
+        </a>
+        <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
+          {t.cta.linkedin}
+        </a>
       </div>
-    </section>
+      <p className="mt-10 text-sm text-subtle">{t.languages}</p>
+    </Section>
   );
 }

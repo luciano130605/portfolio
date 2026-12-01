@@ -18,7 +18,7 @@ export const Route = createRootRoute({
         content: "Software Developer y estudiante de Desarrollo de Software en Buenos Aires, Argentina",
       },
       { name: "author", content: APP_NAME },
-      { name: "theme-color", content: "#0a0a0a" },
+      { name: "theme-color", content: "#f5f6f4" },
       { name: "robots", content: "index, follow" },
 
       { property: "og:type", content: "website" },
@@ -46,7 +46,7 @@ export const Route = createRootRoute({
         },
         {
           rel: "stylesheet",
-          href: "https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600&family=Geist+Mono:wght@400;500&display=swap",
+          href: "https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;600;700&display=swap",
         },
       ],
   }),
@@ -55,7 +55,7 @@ export const Route = createRootRoute({
 
 function RootDocument() {
   return (
-    <html lang="es" data-theme="dark" className="antialiased" suppressHydrationWarning>
+    <html lang="es" data-theme="light" className="antialiased" suppressHydrationWarning>
       <head>
         <HeadContent />
       </head>
