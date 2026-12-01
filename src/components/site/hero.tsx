@@ -1,22 +1,15 @@
 import { profile } from "@/lib/data";
-import { Clock } from "./clock";
 import { CopyEmail } from "./copy-email";
 import { useSite } from "./site-provider";
 import { Sms } from "../icons/icons";
 
 export function Hero() {
-  const { t, lang } = useSite();
+  const { t } = useSite();
 
   return (
     <section id="intro" className="grid gap-10 pt-32 pb-16 sm:pt-40 sm:pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
       <div className="hero-in">
-        <p className="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted">
-          <span className="inline-flex items-center gap-2">
-            <span aria-hidden="true" className="size-1.5 rounded-full bg-live" />
-            {t.available}
-          </span>
-        </p>
-        <h1 className="mt-6 font-serif text-[clamp(3.4rem,10.5vw,8.25rem)] leading-[0.88] tracking-[-0.035em]">
+        <h1 className="font-serif text-[clamp(3.4rem,10.5vw,8.25rem)] leading-[0.88] tracking-[-0.035em]">
           {profile.shortName}
           <br />
           {profile.lastName}
@@ -41,7 +34,7 @@ export function Hero() {
           <CopyEmail />
         </div>
         <p className="mt-8 border-t border-line pt-4 text-sm text-muted">
-          {t.locationLine}, <span className="text-subtle">{t.clockLabel.toLowerCase()}</span> <Clock lang={lang} />
+          {t.locationLine}
         </p>
       </div>
     </section>
