@@ -26,13 +26,13 @@ export const nav = [
 
 export const copy = {
   es: {
-    role: "Estudiante de Desarrollo de Software",
+    role: "Técnico Superior en Desarrollo de Software",
     available: "Abierto a prácticas y primeros roles",
     locationLine: "Buenos Aires, Argentina",
     languages: "Español nativo · Inglés A2",
     intro:
       " Me gusta crear proyectos web, aprender nuevas tecnologías y seguir mejorando mis habilidades como desarrollador.",
-    introLead: "Estudiante de Desarrollo de Software.",
+    introLead: "Técnico Superior en Desarrollo de Software.",
     nav: {
       intro: "Inicio",
       proyectos: "Proyectos",
@@ -106,20 +106,53 @@ export const copy = {
         live: "https://evently-azure-six.vercel.app/",
       },
       {
-        title: "Sanguchería QR",
+        title: "Fierro Gym",
         status: "En línea",
         kicker: "Página web",
-        desc: "Sistema de pedidos por QR para sangucherías. El cliente escanea el QR, pone su nombre y arma su sánguche desde el celular; recibe un comprobante con número, paga en la caja y recién ahí el pedido pasa a la cocina. Cuando está listo, el comprobante cambia de color y el celular vibra.",
+        desc: "App para un gimnasio de barrio en dos partes conectadas a una API propia: la de los socios en el celular (pase de entrada con QR, clases con cupo y cuota) y el panel del gimnasio en la compu (socios, cobros, puerta y clases).",
         points: [
-          "Armado paso a paso: de cero o partiendo de uno de la casa",
-          "Pantallas de caja, cocina, llamador y panel del dueño",
-          "Comprobante en vivo con tiempo estimado y calificación",
-          "El precio lo calcula el servidor y se congela en el pedido",
+          "Pase con QR firmado que cambia cada 30 segundos: una captura de pantalla no sirve para entrar",
+          "Reserva de clases con cupo real, lista de espera y recordatorio en el calendario",
+          "Cuota por transferencia con comprobante o en efectivo con descuento, que el gimnasio aprueba desde el panel",
+          "Panel con la gente adentro en vivo, cuotas vencidas, aviso por WhatsApp y lectura del QR con la cámara",
+          "App instalable (PWA), modo oscuro y pase disponible sin conexión",
         ],
-        tags: ["React", "TypeScript", "Tailwind", "Vercel Functions", "MongoDB", "Ably"],
-        image: "/projects/sanguches.png",
-        repo: "https://github.com/luciano130605/sanguches",
-        live: "https://sangucheria.qr.lucianodelapena.com/",
+        tags: ["React", "TypeScript", "Tailwind", "Fastify", "PostgreSQL", "PWA"],
+        image: "/projects/fierro-gym.png",
+        repo: "https://github.com/luciano130605/gym",
+        live: "https://gym.lucianodelapena.com/",
+      },
+      {
+        title: "La Esquina",
+        status: "En línea",
+        kicker: "Página web",
+        desc: "Sistema de pedidos por QR para La Esquina, una fiambrería de Av. Belgrano 1500. El cliente escanea, arma su sánguche desde el celular y paga en caja o con Mercado Pago; el pedido llega a la cocina a quien lo prepara y la TV del local avisa cuando está listo.",
+        points: [
+          "Pantallas de caja, cocina por persona, llamador para la TV y panel del dueño",
+          "Pedidos en grupo, cuenta con sellos y promociones, y calificaciones",
+          "Pago con Mercado Pago e ingreso con código por email, sin contraseña",
+          "Todo se actualiza en tiempo real por WebSocket",
+        ],
+        tags: ["React", "TypeScript", "Tailwind", "Express", "MongoDB", "WebSocket", "Mercado Pago"],
+        image: "/projects/laesquina.png",
+        repo: "https://github.com/luciano130605/laesquina-front",
+        live: "https://laesquina.lucianodelapena.com/",
+      },
+      {
+        title: "Frío",
+        status: "En línea",
+        kicker: "Página web",
+        desc: "App para controlar el aire acondicionado desde el celular con una ESP32 que lo maneja por infrarrojo: temperatura, modos, horarios y consumo. Varias personas pueden compartir la misma casa y ven los cambios al instante.",
+        points: [
+          "Dial de temperatura, modos y varios equipos por casa",
+          "Horarios programados para prender y apagar",
+          "Consumo estimado en horas, kWh y pesos",
+          "Casa compartida con invitación y sincronización en vivo",
+        ],
+        tags: ["React", "TypeScript", "Tailwind", "Fastify", "WebSocket", "ESP32"],
+        image: "/projects/control-aire.png",
+        repo: "https://github.com/luciano130605/control-aire",
+        live: "https://controlaire.lucianodelapena.com/",
       },
       {
         title: "Dónde compro",
@@ -189,7 +222,7 @@ export const copy = {
       {
         title: "Tecnicatura en Desarrollo de Software",
         school: "IFTS N°11",
-        dates: "2024 — 2026",
+        dates: "2024 — 2026 · Recibido",
       },
 
     ],
@@ -199,12 +232,6 @@ export const copy = {
         org: "AWS Academy",
         year: "2026",
         href: "https://www.credly.com/badges/03ea76cc-4582-409e-a52d-458f830d363a/public_url",
-      },
-      {
-        title: "Diseño UX",
-        org: "Buenos Aires Aprende",
-        year: "2025",
-        href: "/certificados/ux.pdf",
       },
       {
         title: "Tester QA Manual",
@@ -217,31 +244,31 @@ export const copy = {
     skillGroups: [
       {
         label: "Frontend",
-        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"],
+        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind", "Astro"],
       },
       {
         label: "Backend",
-        items: ["Node.js", "Express"],
+        items: ["Node.js", "Express", "WebSocket"],
       },
       {
         label: "Base de datos",
-        items: ["MySQL", "MongoDB"],
+        items: ["MySQL", "PostgreSQL", "MongoDB", "Prisma"],
       },
       {
         label: "Herramientas",
-        items: ["Git", "GitHub", "Supabase", "Postman"],
+        items: ["Git", "GitHub", "Supabase", "Postman", "AWS"],
       },
     ],
-    contactLead: "Si tenés un proyecto, una práctica o simplemente querés charlar sobre código, escribime.",
+    contactLead: "",
   },
   en: {
-    role: "Software Development student",
+    role: "Software Development Technician",
     available: "Open to internships and junior roles",
     locationLine: "Buenos Aires, Argentina",
     languages: "Native Spanish · English A2",
     intro:
       "I enjoy creating web projects, learning new technologies, and continuing to improve my skills as a developer.",
-    introLead: "Software Development student.",
+    introLead: "Software Development Technician (graduated).",
     nav: {
       intro: "Intro",
       proyectos: "Work",
@@ -313,20 +340,53 @@ export const copy = {
         live: "https://evently-azure-six.vercel.app/",
       },
       {
-        title: "Sanguchería QR",
+        title: "Fierro Gym",
         status: "Live",
         kicker: "Website",
-        desc: "QR ordering system for sandwich shops. Customers scan the QR code, enter their name and build their sandwich from their phone; they get a numbered receipt, pay at the counter, and only then does the order reach the kitchen. When it's ready, the receipt changes color and the phone vibrates.",
+        desc: "App for a neighborhood gym in two parts connected to its own API: the members' phone app (QR entry pass, classes with limited spots, and membership fees) and the gym's desktop dashboard (members, payments, door check-in, and classes).",
         points: [
-          "Step-by-step builder: from scratch or starting from a house sandwich",
-          "Cashier, kitchen, pickup display and owner dashboard screens",
-          "Live receipt with estimated time and ratings",
-          "Prices are calculated on the server and locked into each order",
+          "Signed QR pass that changes every 30 seconds, so a screenshot can't be used to get in",
+          "Class booking with real capacity, waitlist, and calendar reminders",
+          "Fees paid by bank transfer with a receipt or in cash with a discount, approved from the dashboard",
+          "Dashboard with live occupancy, overdue fees, WhatsApp reminders, and QR scanning with the webcam",
+          "Installable app (PWA), dark mode, and offline pass",
         ],
-        tags: ["React", "TypeScript", "Tailwind", "Vercel Functions", "MongoDB", "Ably"],
-        image: "/projects/sanguches.png",
-        repo: "https://github.com/luciano130605/sanguches",
-        live: "https://sangucheria.qr.lucianodelapena.com/",
+        tags: ["React", "TypeScript", "Tailwind", "Fastify", "PostgreSQL", "PWA"],
+        image: "/projects/fierro-gym.png",
+        repo: "https://github.com/luciano130605/gym",
+        live: "https://gym.lucianodelapena.com/",
+      },
+      {
+        title: "La Esquina",
+        status: "Live",
+        kicker: "Website",
+        desc: "QR ordering system for La Esquina, a deli on Av. Belgrano 1500. Customers scan, build their sandwich on their phone, and pay at the register or with Mercado Pago; the order reaches the person cooking it, and the shop's TV shows when it's ready.",
+        points: [
+          "Cashier, per-cook kitchen, TV pickup display, and owner dashboard screens",
+          "Group orders, customer accounts with stamps and promos, and ratings",
+          "Mercado Pago payments and passwordless sign-in with an email code",
+          "Everything updates in real time over WebSocket",
+        ],
+        tags: ["React", "TypeScript", "Tailwind", "Express", "MongoDB", "WebSocket", "Mercado Pago"],
+        image: "/projects/laesquina.png",
+        repo: "https://github.com/luciano130605/laesquina-front",
+        live: "https://laesquina.lucianodelapena.com/",
+      },
+      {
+        title: "Frío",
+        status: "Live",
+        kicker: "Website",
+        desc: "App to control an air conditioner from your phone with an ESP32 that drives it over infrared: temperature, modes, schedules, and energy use. Several people can share the same home and see changes instantly.",
+        points: [
+          "Temperature dial, modes, and multiple units per home",
+          "Scheduled on and off times",
+          "Estimated usage in hours, kWh, and pesos",
+          "Shared home with invites and live sync",
+        ],
+        tags: ["React", "TypeScript", "Tailwind", "Fastify", "WebSocket", "ESP32"],
+        image: "/projects/control-aire.png",
+        repo: "https://github.com/luciano130605/control-aire",
+        live: "https://controlaire.lucianodelapena.com/",
       },
       {
         title: "Where I Shop",
@@ -396,7 +456,7 @@ export const copy = {
       {
         title: "Software Development Technical Degree",
         school: "IFTS N°11",
-        dates: "2024 — 2026",
+        dates: "2024 — 2026 · Graduated",
       },
       {
         title: "High school, sports orientation",
@@ -413,12 +473,6 @@ export const copy = {
       },
 
       {
-        title: "UX Design",
-        org: "Buenos Aires Aprende",
-        year: "2025",
-        href: "/certificados/ux.pdf",
-      },
-      {
         title: "Manual QA Tester",
         org: "Educación IT",
         year: "2025",
@@ -429,22 +483,22 @@ export const copy = {
     skillGroups: [
       {
         label: "Frontend",
-        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind"],
+        items: ["React", "TypeScript", "JavaScript", "HTML", "CSS", "Tailwind", "Astro"],
       },
       {
         label: "Backend",
-        items: ["Node.js", "Express"],
+        items: ["Node.js", "Express", "WebSocket"],
       },
       {
         label: "Database",
-        items: ["MySQL", "MongoDB"],
+        items: ["MySQL", "PostgreSQL", "MongoDB", "Prisma"],
       },
       {
         label: "Tools",
-        items: ["Git", "GitHub", "Supabase", "Postman"],
+        items: ["Git", "GitHub", "Supabase", "Postman", "AWS"],
       },
     ],
-    contactLead: "If you have a project, an internship, or just want to talk about code — write to me.",
+    contactLead: "",
   },
 } as const;
 

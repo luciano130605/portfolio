@@ -15,7 +15,7 @@ export const Route = createRootRoute({
       { title: "Luciano de la Peña — Software Developer" },
       {
         name: "description",
-        content: "Software Developer y estudiante de Desarrollo de Software en Buenos Aires, Argentina",
+        content: "Técnico Superior en Desarrollo de Software en Buenos Aires, Argentina",
       },
       { name: "author", content: APP_NAME },
       { name: "theme-color", content: "#e9ecf2" },
@@ -23,14 +23,14 @@ export const Route = createRootRoute({
 
       { property: "og:type", content: "website" },
       { property: "og:title", content: "Luciano de la Peña — Software Developer" },
-      { property: "og:description", content: "Software Developer y estudiante de Desarrollo de Software en Buenos Aires, Argentina" },
+      { property: "og:description", content: "Técnico Superior en Desarrollo de Software en Buenos Aires, Argentina" },
       { property: "og:url", content: "https://tudominio.com" },
       { property: "og:image", content: "https://lucianodelapena.com/og.jpg" },
       { property: "og:locale", content: "es_AR" },
 
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: "Luciano de la Peña — Software Developer" },
-      { name: "twitter:description", content: "Software Developer y estudiante de Desarrollo de Software en Buenos Aires, Argentina" },
+      { name: "twitter:description", content: "Técnico Superior en Desarrollo de Software en Buenos Aires, Argentina" },
       { name: "twitter:image", content: "https://lucianodelapena.com/og.jpg" },
     ],
       links: [

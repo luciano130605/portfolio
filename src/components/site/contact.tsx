@@ -9,7 +9,7 @@ export function Contact() {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-12">
         <div>
           <h2 className="font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.02em]">{t.sections.contacto}</h2>
-          <p className="mt-5 max-w-[36ch] text-muted">{t.contactLead}</p>
+          {t.contactLead && <p className="mt-5 max-w-[36ch] text-muted">{t.contactLead}</p>}
         </div>
         <div>
           <a
