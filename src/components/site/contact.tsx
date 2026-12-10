@@ -26,9 +26,6 @@ export function Contact() {
             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
               {t.cta.linkedin}
             </a>
-            <a href="/LucianodelaPena-CV.pdf" download className="link text-sm">
-              {t.cta.cv}
-            </a>
           </div>
           <p className="mt-10 text-sm text-subtle">{t.languages}</p>
         </div>
