@@ -53,6 +53,7 @@ export const copy = {
       write: "Escribime",
       github: "GitHub",
       linkedin: "LinkedIn",
+      cv: "Descargar CV",
       copy: "Copiar email",
       copied: "Email copiado",
       repo: "Repo",
@@ -198,7 +199,7 @@ export const copy = {
         tags: ["React", "TypeScript", "Tailwind", "Node.js", "Express", "PostgreSQL", "Prisma", "AWS Bedrock"],
         image: "/projects/che.png",
         repo: "https://github.com/luciano130605/frontend-che",
-        live: "https://frontend-che.vercel.app/",
+        live: "https://che.lucianodelapena.com/",
       },
     ],
 
@@ -252,7 +253,7 @@ export const copy = {
     languages: "Native Spanish · English A2",
     intro:
       "I enjoy creating web projects, learning new technologies, and continuing to improve my skills as a developer.",
-    introLead: "Software Development Technician (graduated).",
+    introLead: "Software Development Technician.",
     nav: {
       intro: "Intro",
       proyectos: "Work",
@@ -273,6 +274,7 @@ export const copy = {
       write: "Email me",
       github: "GitHub",
       linkedin: "LinkedIn",
+      cv: "Download CV",
       copy: "Copy email",
       copied: "Email copied",
       repo: "Repo",
@@ -417,7 +419,7 @@ export const copy = {
         tags: ["React", "TypeScript", "Tailwind", "Node.js", "Express", "PostgreSQL", "Prisma", "AWS Bedrock"],
         image: "/projects/che.png",
         repo: "https://github.com/luciano130605/frontend-che",
-        live: "https://frontend-che.vercel.app/",
+        live: "https://che.lucianodelapena.com/",
       },
     ],
     education: [
@@ -425,11 +427,6 @@ export const copy = {
         title: "Software Development Technical Degree",
         school: "IFTS N°11",
         dates: "2024 — 2026",
-      },
-      {
-        title: "High school, sports orientation",
-        school: "Instituto Comunicaciones",
-        dates: "2018 — 2022",
       },
     ],
     courses: [

@@ -31,6 +31,9 @@ export function Hero() {
           <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className="link text-sm">
             {t.cta.linkedin}
           </a>
+          <a href="/LucianodelaPena-CV.pdf" download className="link text-sm">
+            {t.cta.cv}
+          </a>
           <CopyEmail />
         </div>
         <p className="mt-8 border-t border-line pt-4 text-sm text-muted">
