@@ -87,13 +87,13 @@ export const copy = {
         tags: ["React", "JavaScript", "Supabase"],
         image: "/projects/evently.png",
         repo: "https://github.com/luciano130605/evently",
-        live: "https://evently-azure-six.vercel.app/",
+        live: "https://evently.lucianodelapena.com/",
       },
       {
-        title: "Fierro Gym",
+        title: "Gym",
         status: "En línea",
         kicker: "Página web",
-        desc: "App para un gimnasio de barrio en dos partes conectadas a una API propia: la de los socios en el celular (pase de entrada con QR, clases con cupo y cuota) y el panel del gimnasio en la compu (socios, cobros, puerta y clases).",
+        desc: "App para un gimnasio de ejemplo, en dos partes conectadas a una API propia: la de los socios en el celular (pase de entrada con QR, clases con cupo y cuota) y el panel del gimnasio en la compu (socios, cobros, puerta y clases).",
         points: [
           "Pase con QR firmado que cambia cada 30 segundos: una captura de pantalla no sirve para entrar",
           "Reserva de clases con cupo real, lista de espera y recordatorio en el calendario",
@@ -110,7 +110,7 @@ export const copy = {
         title: "La Esquina",
         status: "En línea",
         kicker: "Página web",
-        desc: "Sistema de pedidos por QR para La Esquina, una fiambrería de Av. Belgrano 1500. El cliente escanea, arma su sánguche desde el celular y paga en caja o con Mercado Pago; el pedido llega a la cocina a quien lo prepara y la TV del local avisa cuando está listo.",
+        desc: "Sistema de pedidos por QR para una fiambrería. El cliente escanea, arma su sánguche desde el celular y paga en caja o con Mercado Pago; el pedido llega a la cocina a quien lo prepara y la TV del local avisa cuando está listo.",
         points: [
           "Pantallas de caja, cocina por persona, llamador para la TV y panel del dueño",
           "Pedidos en grupo, cuenta con sellos y promociones, y calificaciones",
@@ -123,7 +123,7 @@ export const copy = {
         live: "https://laesquina.lucianodelapena.com/",
       },
       {
-        title: "Frío",
+        title: "Control de aire",
         status: "En línea",
         kicker: "Página web",
         desc: "App para controlar el aire acondicionado desde el celular con una ESP32 que lo maneja por infrarrojo: temperatura, modos, horarios y consumo. Varias personas pueden compartir la misma casa y ven los cambios al instante.",
@@ -153,7 +153,7 @@ export const copy = {
         tags: ["Astro", "React", "JavaScript", "Tailwind", "Node.js", "Web Scraping"],
         image: "/projects/donde-compro.png",
         repo: "https://github.com/luciano130605/donde-comprar",
-        live: "https://donde-comprar-nine.vercel.app",
+        live: "https://dondecomprar.lucianodelapena.com/",
       },
       {
         title: "Sensor de humedad",
@@ -187,7 +187,7 @@ export const copy = {
       },
       {
         title: "Che",
-        status: "En desarrollo",
+        status: "En línea",
         kicker: "Proyecto de tesis",
         desc: "Asistente inteligente para la organización de tareas y actividades mediante lenguaje natural. Permite crear y gestionar tareas por texto o voz, organizar la semana y recibir recordatorios personalizados a través de notificaciones, Telegram y Email.",
         points: [
@@ -305,13 +305,13 @@ export const copy = {
         tags: ["React", "JavaScript", "Supabase"],
         image: "/projects/evently.png",
         repo: "https://github.com/luciano130605/evently",
-        live: "https://evently-azure-six.vercel.app/",
+        live: "https://evently.lucianodelapena.com/",
       },
       {
-        title: "Fierro Gym",
+        title: "Gym",
         status: "Live",
         kicker: "Website",
-        desc: "App for a neighborhood gym in two parts connected to its own API: the members' phone app (QR entry pass, classes with limited spots, and membership fees) and the gym's desktop dashboard (members, payments, door check-in, and classes).",
+        desc: "App for a sample gym, in two parts connected to its own API: the members' phone app (QR entry pass, classes with limited spots, and membership fees) and the gym's desktop dashboard (members, payments, door check-in, and classes).",
         points: [
           "Signed QR pass that changes every 30 seconds, so a screenshot can't be used to get in",
           "Class booking with real capacity, waitlist, and calendar reminders",
@@ -328,7 +328,7 @@ export const copy = {
         title: "La Esquina",
         status: "Live",
         kicker: "Website",
-        desc: "QR ordering system for La Esquina, a deli on Av. Belgrano 1500. Customers scan, build their sandwich on their phone, and pay at the register or with Mercado Pago; the order reaches the person cooking it, and the shop's TV shows when it's ready.",
+        desc: "QR ordering system for a deli. Customers scan, build their sandwich on their phone, and pay at the register or with Mercado Pago; the order reaches the person cooking it, and the shop's TV shows when it's ready.",
         points: [
           "Cashier, per-cook kitchen, TV pickup display, and owner dashboard screens",
           "Group orders, customer accounts with stamps and promos, and ratings",
@@ -341,7 +341,7 @@ export const copy = {
         live: "https://laesquina.lucianodelapena.com/",
       },
       {
-        title: "Frío",
+        title: "Air conditioner control",
         status: "Live",
         kicker: "Website",
         desc: "App to control an air conditioner from your phone with an ESP32 that drives it over infrared: temperature, modes, schedules, and energy use. Several people can share the same home and see changes instantly.",
@@ -372,7 +372,7 @@ export const copy = {
         tags: ["Astro", "React", "JavaScript", "Tailwind", "Node.js", "Web Scraping"],
         image: "/projects/donde-compro.png",
         repo: "https://github.com/luciano130605/donde-comprar",
-        live: "https://donde-comprar-nine.vercel.app",
+        live: "https://dondecomprar.lucianodelapena.com/",
       },
       {
         title: "Soil Moisture Sensor",
@@ -406,7 +406,7 @@ export const copy = {
       },
       {
         title: "Che",
-        status: "In Development",
+        status: "Live",
         kicker: "Thesis Project",
         desc: "AI-powered assistant for organizing tasks and activities using natural language. Enables users to create and manage tasks through text or voice, plan their week, and receive personalized reminders via push notifications, Telegram, and email.",
         points: [
