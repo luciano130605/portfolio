@@ -206,7 +206,7 @@ export const copy = {
       {
         title: "Tecnicatura en Desarrollo de Software",
         school: "IFTS N°11",
-        dates: "2024 — 2026 · Recibido",
+        dates: "2024 — 2026",
       },
 
     ],
@@ -424,7 +424,7 @@ export const copy = {
       {
         title: "Software Development Technical Degree",
         school: "IFTS N°11",
-        dates: "2024 — 2026 · Graduated",
+        dates: "2024 — 2026",
       },
       {
         title: "High school, sports orientation",
