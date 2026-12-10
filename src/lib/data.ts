@@ -71,22 +71,6 @@ export const copy = {
     projects: [
 
 
-      {
-        title: "Calendar",
-        status: "En línea",
-        kicker: "Página web",
-        desc: "Calendario académico para organizar parciales, finales, trabajos prácticos y fechas importantes. Cada usuario tiene su cuenta, las fechas se guardan en la nube y los recordatorios llegan como notificaciones, con una interfaz minimalista y adaptable a distintos dispositivos.",
-        points: [
-          "Organización de parciales, finales y trabajos prácticos",
-          "Visualización de fechas en calendario",
-          "Interfaz responsive y minimalista",
-          "Cuentas de usuario y recordatorios con notificaciones push",
-        ],
-        tags: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB"],
-        image: "/projects/calendar.png",
-        repo: "https://github.com/luciano130605/calendar-front",
-        live: "https://calendar-front-lime.vercel.app/",
-      },
 
       {
         title: "Evently",
@@ -306,22 +290,6 @@ export const copy = {
     footerNote: "Made in Buenos Aires",
     projects: [
 
-      {
-        title: "Calendar",
-        status: "Live",
-        kicker: "Website",
-        desc: "Academic calendar designed to organize exams, assignments, and important dates. Each user has an account, dates are saved in the cloud, and reminders arrive as notifications, all through a clean, minimalist interface that adapts to different devices.",
-        points: [
-          "Organization of exams, assignments, and deadlines",
-          "Calendar-based date visualization",
-          "Responsive and minimalist interface",
-          "User accounts and reminders with push notifications",
-        ],
-        tags: ["HTML", "CSS", "JavaScript", "Node.js", "Express", "MongoDB"],
-        image: "/projects/calendar.png",
-        repo: "https://github.com/luciano130605/calendar-front",
-        live: "https://calendar-front-lime.vercel.app/",
-      },
       {
         title: "Evently",
         status: "Live",
