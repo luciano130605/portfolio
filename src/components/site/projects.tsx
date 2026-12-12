@@ -155,6 +155,19 @@ function MobileCarousel({ projects }: { projects: readonly Project[] }) {
     return () => el.removeEventListener("scroll", onScroll);
   }, [projects.length]);
 
+  // La lista toma el alto del proyecto que se ve, así los puntos quedan pegados a él.
+  const [height, setHeight] = useState<number>();
+  useEffect(() => {
+    const el = track.current;
+    const item = el?.children[index] as HTMLElement | undefined;
+    if (!item) return;
+    const measure = () => setHeight(item.offsetHeight);
+    measure();
+    const ro = new ResizeObserver(measure);
+    ro.observe(item);
+    return () => ro.disconnect();
+  }, [index]);
+
   const goTo = (i: number) => {
     const el = track.current;
     if (!el) return;
@@ -172,7 +185,8 @@ function MobileCarousel({ projects }: { projects: readonly Project[] }) {
 
       <ul
         ref={track}
-        className="-mx-5 flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:-mx-8 [&::-webkit-scrollbar]:hidden"
+        className="-mx-5 flex snap-x snap-mandatory items-start overflow-x-auto overflow-y-hidden overscroll-x-contain transition-[height] duration-300 [scrollbar-width:none] sm:-mx-8 [&::-webkit-scrollbar]:hidden"
+        style={height ? { height } : undefined}
         aria-label={lang === "es" ? "Proyectos" : "Projects"}
       >
         {projects.map((project, i) => (
