@@ -241,7 +241,11 @@ function MobileCarousel({ projects }: { projects: readonly Project[] }) {
       }
     };
 
+    // Que el navegador no arrastre el link o la imagen en lugar de pasar de proyecto.
+    const onDragStart = (e: DragEvent) => e.preventDefault();
+
     vp.addEventListener("pointerdown", onDown);
+    vp.addEventListener("dragstart", onDragStart);
     vp.addEventListener("pointermove", onMove);
     vp.addEventListener("pointerup", onUp);
     vp.addEventListener("pointercancel", onUp);
@@ -250,6 +254,7 @@ function MobileCarousel({ projects }: { projects: readonly Project[] }) {
       ro.disconnect();
       cancelAnimationFrame(frame);
       vp.removeEventListener("pointerdown", onDown);
+      vp.removeEventListener("dragstart", onDragStart);
       vp.removeEventListener("pointermove", onMove);
       vp.removeEventListener("pointerup", onUp);
       vp.removeEventListener("pointercancel", onUp);
