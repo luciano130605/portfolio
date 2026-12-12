@@ -1,7 +1,7 @@
 import { nav, profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useSite } from "./site-provider";
-import { DarkIcon, LightIcon } from "../icons/icons";
+import { DarkIcon, FlagAR, FlagUS, LightIcon } from "../icons/icons";
 
 export function Header({ activeId }: { activeId: string }) {
   const { t, lang, theme, toggleLang, toggleTheme } = useSite();
@@ -38,7 +38,14 @@ export function Header({ activeId }: { activeId: string }) {
               aria-label={lang === "es" ? t.cta.langEn : t.cta.langEs}
               className="grid h-9 min-w-9 place-items-center rounded-md px-2 text-[13px] font-medium text-muted transition-colors hover:bg-elevated hover:text-fg"
             >
-              {lang === "es" ? "EN" : "ES"}
+              <span className="md:hidden">
+                {lang === "es" ? (
+                  <FlagUS className="h-[15px] w-[22px] rounded-[3px] ring-1 ring-line" />
+                ) : (
+                  <FlagAR className="h-[15px] w-[22px] rounded-[3px] ring-1 ring-line" />
+                )}
+              </span>
+              <span className="hidden md:inline">{lang === "es" ? "EN" : "ES"}</span>
             </button>
             <button
               type="button"
