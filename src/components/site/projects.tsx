@@ -22,64 +22,24 @@ function Status({ project }: { project: Project }) {
   );
 }
 
-type Slide = { src: string; label: string };
-
-const gallery = (project: Project): readonly Slide[] =>
-  "gallery" in project ? project.gallery : [{ src: project.image, label: project.title }];
-
 function Shot({ project, eager }: { project: Project; eager?: boolean }) {
-  const slides = gallery(project);
-  const [index, setIndex] = useState(0);
-  const slide = slides[Math.min(index, slides.length - 1)];
-
   return (
-    <div>
-      <a
-        href={liveUrl(project) ?? project.repo}
-        target="_blank"
-        rel="noopener noreferrer"
-        tabIndex={-1}
-        className="relative block overflow-hidden rounded-xl border border-line bg-elevated"
-      >
-        {slides.map((s, i) => (
-          <img
-            key={s.src}
-            src={s.src}
-            alt={slides.length > 1 ? `${project.title}: ${s.label}` : project.title}
-            width={1920}
-            height={1055}
-            loading={eager && i === 0 ? "eager" : "lazy"}
-            aria-hidden={s !== slide}
-            className={cn(
-              "aspect-[1920/1055] w-full object-cover object-top transition-opacity duration-300",
-              i === 0 ? "relative" : "absolute inset-0",
-              s === slide ? "opacity-100" : "opacity-0",
-            )}
-          />
-        ))}
-      </a>
-      {slides.length > 1 && (
-        <div className="mt-3 flex flex-wrap gap-2" role="group" aria-label={project.title}>
-          {slides.map((s, i) => (
-            <button
-              key={s.src}
-              type="button"
-              aria-pressed={s === slide}
-              onClick={() => setIndex(i)}
-              onMouseEnter={() => setIndex(i)}
-              className={cn(
-                "rounded-full border px-3 py-1 text-[13px] transition-colors",
-                s === slide
-                  ? "border-fg bg-fg text-bg"
-                  : "border-line text-muted hover:border-subtle hover:text-fg",
-              )}
-            >
-              {s.label}
-            </button>
-          ))}
-        </div>
-      )}
-    </div>
+    <a
+      href={liveUrl(project) ?? project.repo}
+      target="_blank"
+      rel="noopener noreferrer"
+      tabIndex={-1}
+      className="block overflow-hidden rounded-xl border border-line bg-elevated"
+    >
+      <img
+        src={project.image}
+        alt={project.title}
+        width={1920}
+        height={1055}
+        loading={eager ? "eager" : "lazy"}
+        className="aspect-[1920/1055] w-full object-cover object-top"
+      />
+    </a>
   );
 }
 
