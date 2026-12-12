@@ -221,3 +221,29 @@ export function Code({ className = "", size = 24, color = "currentColor", }: Ico
         </svg>
     );
 }
+export function FlagAR({ className = "" }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 30 20" aria-hidden="true" preserveAspectRatio="none">
+      <rect width="30" height="20" fill="#74ACDF" />
+      <rect y="6.67" width="30" height="6.67" fill="#fff" />
+      <circle cx="15" cy="10" r="2.4" fill="#F6B40E" stroke="#85340A" strokeWidth="0.3" />
+    </svg>
+  );
+}
+
+export function FlagUS({ className = "" }: { className?: string }) {
+  const stripes = Array.from({ length: 13 }, (_, i) => i);
+  const stars: [number, number][] = [];
+  for (let r = 0; r < 5; r++) for (let c = 0; c < 6; c++) stars.push([1.2 + c * 2, 1.1 + r * 1.95]);
+  return (
+    <svg className={className} viewBox="0 0 30 20" aria-hidden="true" preserveAspectRatio="none">
+      {stripes.map((i) => (
+        <rect key={i} y={(i * 20) / 13} width="30" height={20 / 13 + 0.02} fill={i % 2 ? "#fff" : "#B22234"} />
+      ))}
+      <rect width="12.5" height={(20 / 13) * 7} fill="#3C3B6E" />
+      {stars.map(([x, y]) => (
+        <circle key={`${x}-${y}`} cx={x} cy={y} r="0.38" fill="#fff" />
+      ))}
+    </svg>
+  );
+}

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
 import { Section } from "./section";
 import { useSite } from "./site-provider";
@@ -133,22 +133,83 @@ export function Projects() {
         </div>
       </div>
 
-      {/* Celular y tablet: lista completa */}
-      <ul className="grid gap-14 lg:hidden">
-        {t.projects.map((project, i) => (
-          <li key={project.title}>
+      {/* Celular y tablet: proyectos que se deslizan con el dedo */}
+      <MobileCarousel projects={t.projects} />
+    </Section>
+  );
+}
+
+function MobileCarousel({ projects }: { projects: readonly Project[] }) {
+  const { lang } = useSite();
+  const track = useRef<HTMLUListElement>(null);
+  const [index, setIndex] = useState(0);
+
+  useEffect(() => {
+    const el = track.current;
+    if (!el) return;
+    const onScroll = () => {
+      const i = Math.round(el.scrollLeft / el.clientWidth);
+      setIndex(Math.max(0, Math.min(projects.length - 1, i)));
+    };
+    el.addEventListener("scroll", onScroll, { passive: true });
+    return () => el.removeEventListener("scroll", onScroll);
+  }, [projects.length]);
+
+  const goTo = (i: number) => {
+    const el = track.current;
+    if (!el) return;
+    el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+  };
+
+  return (
+    <div className="lg:hidden">
+      <div className="mb-5 flex items-center justify-between gap-4 text-sm text-muted">
+        <span className="tabular-nums">
+          {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
+        </span>
+        <span>{lang === "es" ? "Deslizá para ver más" : "Swipe to see more"}</span>
+      </div>
+
+      <ul
+        ref={track}
+        className="-mx-5 flex snap-x snap-mandatory items-start overflow-x-auto overscroll-x-contain [scrollbar-width:none] sm:-mx-8 [&::-webkit-scrollbar]:hidden"
+        aria-label={lang === "es" ? "Proyectos" : "Projects"}
+      >
+        {projects.map((project, i) => (
+          <li
+            key={project.title}
+            className="w-full shrink-0 snap-start px-5 sm:px-8"
+            aria-roledescription="slide"
+            aria-label={`${i + 1} / ${projects.length}`}
+          >
             <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
               <h3 className="font-serif text-[1.9rem] leading-tight tracking-[-0.02em]">{project.title}</h3>
-              <span className="text-sm text-muted">
+              <span className="shrink-0 text-sm text-muted">
                 <Status project={project} />
               </span>
             </div>
             <p className="mt-1 mb-5 text-sm text-muted">{project.kicker}</p>
-            <Shot project={project} eager={i === 0} />
+            <Shot project={project} eager={i < 2} />
             <Details project={project} />
           </li>
         ))}
       </ul>
-    </Section>
+
+      <div className="mt-8 flex flex-wrap justify-center gap-2">
+        {projects.map((project, i) => (
+          <button
+            key={project.title}
+            type="button"
+            onClick={() => goTo(i)}
+            aria-label={project.title}
+            aria-current={i === index ? "true" : undefined}
+            className={cn(
+              "h-1.5 rounded-full transition-all duration-200",
+              i === index ? "w-6 bg-fg" : "w-1.5 bg-line2",
+            )}
+          />
+        ))}
+      </div>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import { nav, profile } from "@/lib/data";
 import { cn } from "@/lib/utils";
 import { useSite } from "./site-provider";
-import { DarkIcon, LightIcon, Menu, X } from "../icons/icons";
+import { DarkIcon, FlagAR, FlagUS, LightIcon, Menu, X } from "../icons/icons";
 
 export function MobileBar({ open, setOpen, activeId }: { open: boolean; setOpen: (o: boolean) => void; activeId: string }) {
   const { t, lang, theme, toggleLang, toggleTheme } = useSite();
@@ -17,8 +17,8 @@ export function MobileBar({ open, setOpen, activeId }: { open: boolean; setOpen:
           <span className="text-sm font-medium">{profile.name}</span>
         </a>
         <div className="flex items-center gap-1">
-          <button type="button" onClick={toggleLang} className={cn(btn, "font-mono text-xs")} aria-label={lang === "es" ? t.cta.langEn : t.cta.langEs}>
-            {lang === "es" ? "EN" : "ES"}
+          <button type="button" onClick={toggleLang} className={btn} aria-label={lang === "es" ? t.cta.langEn : t.cta.langEs}>
+            {lang === "es" ? <FlagUS className="h-[15px] w-[22px] rounded-[3px] ring-1 ring-line" /> : <FlagAR className="h-[15px] w-[22px] rounded-[3px] ring-1 ring-line" />}
           </button>
           <button type="button" onClick={toggleTheme} className={btn} aria-label={theme === "dark" ? t.cta.themeLight : t.cta.themeDark}>
             {theme === "dark" ? <DarkIcon className="size-4" /> : <LightIcon className="size-4" />}
