@@ -38,6 +38,7 @@ function Shot({ project, eager }: { project: Project; eager?: boolean }) {
         height={1055}
         loading={eager ? "eager" : "lazy"}
         decoding="async"
+        draggable={false}
         className="aspect-[1920/1055] w-full object-cover object-top"
       />
     </a>
@@ -142,54 +143,120 @@ export function Projects() {
 
 function MobileCarousel({ projects }: { projects: readonly Project[] }) {
   const { lang } = useSite();
-  const track = useRef<HTMLUListElement>(null);
+  const viewport = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLUListElement>(null);
   const [index, setIndex] = useState(0);
+  const indexRef = useRef(0);
+  const last = projects.length - 1;
 
-  // Todo lo que pasa mientras se desliza va directo al DOM en cada cuadro (requestAnimationFrame),
-  // sin re-render de React: el alto de la lista se interpola entre el proyecto que sale y el que entra,
-  // así lo de abajo acompaña el dedo en vez de saltar.
-  useEffect(() => {
-    const el = track.current;
-    if (!el) return;
-    let frame = 0;
-    let last = -1;
-    const update = () => {
-      frame = 0;
-      const w = el.clientWidth || 1;
-      const pos = Math.max(0, Math.min(projects.length - 1, el.scrollLeft / w));
-      const i = Math.floor(pos);
-      const t = pos - i;
-      const items = el.children;
-      const a = (items[i] as HTMLElement | undefined)?.offsetHeight ?? 0;
-      const b = (items[Math.min(i + 1, items.length - 1)] as HTMLElement | undefined)?.offsetHeight ?? a;
-      el.style.height = `${Math.round(a + (b - a) * t)}px`;
-      const near = Math.round(pos);
-      if (near !== last) {
-        last = near;
-        setIndex(near);
-      }
-    };
-    const schedule = () => {
-      if (!frame) frame = requestAnimationFrame(update);
-    };
-    update();
-    el.addEventListener("scroll", schedule, { passive: true });
-    const ro = new ResizeObserver(schedule);
-    Array.from(el.children).forEach((c) => ro.observe(c));
-    window.addEventListener("resize", schedule);
-    return () => {
-      cancelAnimationFrame(frame);
-      el.removeEventListener("scroll", schedule);
-      window.removeEventListener("resize", schedule);
-      ro.disconnect();
-    };
-  }, [projects.length]);
+  // Pasa de a un proyecto por gesto. La posición va en % del ancho, así al girar el celular
+  // queda centrado igual. El alto acompaña al proyecto que se ve.
+  const place = (dx = 0, animate = true) => {
+    const track = trackRef.current;
+    if (!track) return;
+    track.style.transition = animate ? "transform 420ms cubic-bezier(0.22, 0.8, 0.2, 1)" : "none";
+    track.style.transform = `translate3d(calc(${-indexRef.current * 100}% + ${dx}px), 0, 0)`;
+  };
+
+  const fitHeight = () => {
+    const vp = viewport.current;
+    const item = trackRef.current?.children[indexRef.current] as HTMLElement | undefined;
+    if (vp && item) vp.style.height = `${item.offsetHeight}px`;
+  };
 
   const goTo = (i: number) => {
-    const el = track.current;
-    if (!el) return;
-    el.scrollTo({ left: i * el.clientWidth, behavior: "smooth" });
+    const next = Math.max(0, Math.min(last, i));
+    indexRef.current = next;
+    setIndex(next);
+    place(0, true);
+    fitHeight();
   };
+
+  useEffect(() => {
+    const vp = viewport.current;
+    const track = trackRef.current;
+    if (!vp || !track) return;
+    place(0, false);
+    fitHeight();
+    const ro = new ResizeObserver(() => fitHeight());
+    Array.from(track.children).forEach((c) => ro.observe(c));
+
+    let startX = 0;
+    let startY = 0;
+    let startT = 0;
+    let dx = 0;
+    let mode: "idle" | "pending" | "drag" | "scroll" = "idle";
+    let frame = 0;
+    let moved = false;
+
+    const onDown = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      startX = e.clientX;
+      startY = e.clientY;
+      startT = performance.now();
+      dx = 0;
+      moved = false;
+      mode = "pending";
+    };
+    const onMove = (e: PointerEvent) => {
+      if (mode === "idle" || mode === "scroll") return;
+      const mx = e.clientX - startX;
+      const my = e.clientY - startY;
+      if (mode === "pending") {
+        if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
+        if (Math.abs(my) > Math.abs(mx)) {
+          mode = "scroll";
+          return;
+        }
+        mode = "drag";
+        moved = true;
+        vp.setPointerCapture(e.pointerId);
+      }
+      const atEdge = (indexRef.current === 0 && mx > 0) || (indexRef.current === last && mx < 0);
+      dx = atEdge ? mx / 3 : mx;
+      if (!frame)
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          place(dx, false);
+        });
+    };
+    const onUp = () => {
+      if (mode === "drag") {
+        const w = vp.clientWidth || 1;
+        const speed = Math.abs(dx) / Math.max(1, performance.now() - startT);
+        let next = indexRef.current;
+        if (Math.abs(dx) > w * 0.18 || (speed > 0.35 && Math.abs(dx) > 20)) next += dx < 0 ? 1 : -1;
+        cancelAnimationFrame(frame);
+        frame = 0;
+        goTo(next);
+      }
+      mode = "idle";
+    };
+    // Si fue un arrastre, que no abra el link de la imagen.
+    const onClick = (e: MouseEvent) => {
+      if (moved) {
+        e.preventDefault();
+        e.stopPropagation();
+        moved = false;
+      }
+    };
+
+    vp.addEventListener("pointerdown", onDown);
+    vp.addEventListener("pointermove", onMove);
+    vp.addEventListener("pointerup", onUp);
+    vp.addEventListener("pointercancel", onUp);
+    vp.addEventListener("click", onClick, true);
+    return () => {
+      ro.disconnect();
+      cancelAnimationFrame(frame);
+      vp.removeEventListener("pointerdown", onDown);
+      vp.removeEventListener("pointermove", onMove);
+      vp.removeEventListener("pointerup", onUp);
+      vp.removeEventListener("pointercancel", onUp);
+      vp.removeEventListener("click", onClick, true);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [last]);
 
   return (
     <div className="lg:hidden">
@@ -200,31 +267,38 @@ function MobileCarousel({ projects }: { projects: readonly Project[] }) {
         <span>{lang === "es" ? "Deslizá para ver más" : "Swipe to see more"}</span>
       </div>
 
-      <ul
-        ref={track}
-        className="-mx-5 flex snap-x snap-mandatory items-start overflow-x-auto overflow-y-hidden overscroll-x-contain [-webkit-overflow-scrolling:touch] [scrollbar-width:none] sm:-mx-8 [&::-webkit-scrollbar]:hidden"
-        aria-label={lang === "es" ? "Proyectos" : "Projects"}
+      <div
+        ref={viewport}
+        className="-mx-5 touch-pan-y overflow-hidden transition-[height] duration-300 ease-out select-none sm:-mx-8"
       >
-        {projects.map((project, i) => (
-          <li
-            key={project.title}
-            className="w-full shrink-0 snap-start snap-always px-5 [contain:layout_paint] sm:px-8"
-            aria-roledescription="slide"
-            aria-label={`${i + 1} / ${projects.length}`}
-          >
-            <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
-              <h3 className="font-serif text-[1.9rem] leading-tight tracking-[-0.02em]">{project.title}</h3>
-              <span className="shrink-0 text-sm text-muted">
-                <Status project={project} />
-              </span>
-            </div>
-            <p className="mt-1 mb-5 text-sm text-muted">{project.kicker}</p>
-            {/* La imagen del proyecto vecino ya está cargada antes de llegar a él. */}
-            <Shot project={project} eager={Math.abs(i - index) <= 1} />
-            <Details project={project} />
-          </li>
-        ))}
-      </ul>
+        <ul
+          ref={trackRef}
+          className="flex items-start will-change-transform"
+          aria-label={lang === "es" ? "Proyectos" : "Projects"}
+        >
+          {projects.map((project, i) => (
+            <li
+              key={project.title}
+              className="w-full shrink-0 px-5 sm:px-8"
+              aria-roledescription="slide"
+              aria-label={`${i + 1} / ${projects.length}`}
+              aria-hidden={i !== index}
+              inert={i !== index ? true : undefined}
+            >
+              <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
+                <h3 className="font-serif text-[1.9rem] leading-tight tracking-[-0.02em]">{project.title}</h3>
+                <span className="shrink-0 text-sm text-muted">
+                  <Status project={project} />
+                </span>
+              </div>
+              <p className="mt-1 mb-5 text-sm text-muted">{project.kicker}</p>
+              {/* La imagen del proyecto vecino ya está cargada antes de llegar a él. */}
+              <Shot project={project} eager={Math.abs(i - index) <= 1} />
+              <Details project={project} />
+            </li>
+          ))}
+        </ul>
+      </div>
 
       <div className="mt-8 flex flex-wrap justify-center gap-2">
         {projects.map((project, i) => (
