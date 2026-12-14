@@ -9,6 +9,7 @@ type Project = Copy["projects"][number];
 const isLive = (status: string) => status === "En línea" || status === "Live";
 const isWip = (status: string) => status === "En desarrollo" || status === "In Development";
 const liveUrl = (project: Project) => ("live" in project ? project.live : undefined);
+const repoUrl = (project: Project) => ("repo" in project ? project.repo : undefined);
 
 function Status({ project }: { project: Project }) {
   return (
@@ -25,7 +26,7 @@ function Status({ project }: { project: Project }) {
 function Shot({ project, eager }: { project: Project; eager?: boolean }) {
   return (
     <a
-      href={liveUrl(project) ?? project.repo}
+      href={liveUrl(project) ?? repoUrl(project)}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={-1}
@@ -66,9 +67,11 @@ function Details({ project }: { project: Project }) {
               {t.cta.live}
             </a>
           )}
-          <a href={project.repo} target="_blank" rel="noopener noreferrer" className="link">
-            {t.cta.repo}
-          </a>
+          {repoUrl(project) && (
+            <a href={repoUrl(project)} target="_blank" rel="noopener noreferrer" className="link">
+              {t.cta.repo}
+            </a>
+          )}
         </div>
       </div>
     </>
