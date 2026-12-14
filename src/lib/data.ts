@@ -104,7 +104,7 @@ export const copy = {
         tags: ["Astro", "JavaScript", "CSS", "Web Crypto"],
         image: "/projects/contrasenas.png",
         repo: "https://github.com/luciano130605/contrasenas",
-        live: "https://contrasenas-ashy.vercel.app/",
+        live: "https://contrasena.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
@@ -322,7 +322,7 @@ export const copy = {
         tags: ["Astro", "JavaScript", "CSS", "Web Crypto"],
         image: "/projects/contrasenas.png",
         repo: "https://github.com/luciano130605/contrasenas",
-        live: "https://contrasenas-ashy.vercel.app/",
+        live: "https://contrasena.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
