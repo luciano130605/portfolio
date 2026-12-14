@@ -101,8 +101,9 @@ export const copy = {
           "Atajos para cuentas, Wi‑Fi y PIN",
           "Fuerza en bits y tiempo estimado para adivinarla",
         ],
-        tags: ["HTML", "CSS", "JavaScript", "Web Crypto"],
+        tags: ["Astro", "JavaScript", "CSS", "Web Crypto"],
         image: "/projects/contrasenas.png",
+        repo: "https://github.com/luciano130605/contrasenas",
         live: "https://contrasenas-ashy.vercel.app/",
       },
       {
@@ -318,8 +319,9 @@ export const copy = {
           "Presets for accounts, Wi‑Fi, and PINs",
           "Strength in bits and estimated time to guess",
         ],
-        tags: ["HTML", "CSS", "JavaScript", "Web Crypto"],
+        tags: ["Astro", "JavaScript", "CSS", "Web Crypto"],
         image: "/projects/contrasenas.png",
+        repo: "https://github.com/luciano130605/contrasenas",
         live: "https://contrasenas-ashy.vercel.app/",
       },
       {
