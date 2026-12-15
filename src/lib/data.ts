@@ -119,7 +119,6 @@ export const copy = {
         ],
         tags: ["React", "TypeScript", "Tailwind", "Express", "MongoDB", "WebSocket", "Mercado Pago"],
         image: "/projects/laesquina-pantallas.png",
-        repo: "https://github.com/luciano130605/laesquina-front",
         live: "https://laesquina.lucianodelapena.com/",
       },
       {
@@ -185,21 +184,7 @@ export const copy = {
         image: "/projects/tp-redes.png",
         repo: "https://github.com/luciano130605/tp-redes",
       },
-      {
-        title: "Che",
-        status: "En línea",
-        kicker: "Proyecto de tesis",
-        desc: "Asistente inteligente para la organización de tareas y actividades mediante lenguaje natural. Permite crear y gestionar tareas por texto o voz, organizar la semana y recibir recordatorios personalizados a través de notificaciones, Telegram y Email.",
-        points: [
-          "Creación de tareas mediante lenguaje natural e IA",
-          "Organización semanal y gestión de actividades",
-          "Recordatorios mediante notificaciones push, Telegram y Email",
-        ],
-        tags: ["React", "TypeScript", "Tailwind", "Node.js", "Express", "PostgreSQL", "Prisma", "AWS Bedrock"],
-        image: "/projects/che-pantallas.png",
-        repo: "https://github.com/luciano130605/frontend-che",
-        live: "https://che.lucianodelapena.com/",
-      },
+    
     ],
 
     education: [
@@ -337,7 +322,6 @@ export const copy = {
         ],
         tags: ["React", "TypeScript", "Tailwind", "Express", "MongoDB", "WebSocket", "Mercado Pago"],
         image: "/projects/laesquina-pantallas.png",
-        repo: "https://github.com/luciano130605/laesquina-front",
         live: "https://laesquina.lucianodelapena.com/",
       },
       {
@@ -404,21 +388,7 @@ export const copy = {
         image: "/projects/tp-redes.png",
         repo: "https://github.com/luciano130605/tp-redes",
       },
-      {
-        title: "Che",
-        status: "Live",
-        kicker: "Thesis Project",
-        desc: "AI-powered assistant for organizing tasks and activities using natural language. Enables users to create and manage tasks through text or voice, plan their week, and receive personalized reminders via push notifications, Telegram, and email.",
-        points: [
-          "AI-powered task creation using natural language",
-          "Weekly planning and task management",
-          "Reminders via push notifications, Telegram, and email",
-        ],
-        tags: ["React", "TypeScript", "Tailwind", "Node.js", "Express", "PostgreSQL", "Prisma", "AWS Bedrock"],
-        image: "/projects/che-pantallas.png",
-        repo: "https://github.com/luciano130605/frontend-che",
-        live: "https://che.lucianodelapena.com/",
-      },
+    
     ],
     education: [
       {
