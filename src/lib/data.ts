@@ -73,6 +73,21 @@ export const copy = {
 
 
       {
+        title: "Resumilo",
+        status: "En línea",
+        kicker: "Juego web",
+        desc: "Juego de resúmenes contra reloj para jugar con amigos desde el celular. Sale un tema al azar, cada uno lo resume con sus palabras y una IA corrige, da puntaje y estima si el resumen parece escrito por una IA.",
+        points: [
+          "Cuentas con código por mail y partidas por link o código",
+          "Corrección con Claude, GPT o Gemini, con la clave de quien arma la partida",
+          "Claves cifradas en el servidor, que se borran solas al terminar",
+          "Pegar texto bloqueado y aviso si alguien sale de la pestaña",
+        ],
+        tags: ["React", "TypeScript", "Express", "MongoDB", "Resend", "IA"],
+        image: "/projects/resumilo.png",
+        live: "https://resumilo.lucianodelapena.com/",
+      },
+      {
         title: "Evently",
         status: "En línea",
         kicker: "Página web",
@@ -275,6 +290,21 @@ export const copy = {
     footerNote: "Made in Buenos Aires",
     projects: [
 
+      {
+        title: "Resumilo",
+        status: "Live",
+        kicker: "Web game",
+        desc: "Timed summary game to play with friends from your phone. A random topic comes up, everyone summarizes it in their own words, and an AI grades it, scores it, and estimates whether the summary looks AI-written.",
+        points: [
+          "Email-code sign-in and games joined by link or code",
+          "Grading with Claude, GPT, or Gemini, using the host's own key",
+          "Keys encrypted on the server and deleted automatically when the game ends",
+          "Pasting blocked and a notice when someone leaves the tab",
+        ],
+        tags: ["React", "TypeScript", "Express", "MongoDB", "Resend", "AI"],
+        image: "/projects/resumilo.png",
+        live: "https://resumilo.lucianodelapena.com/",
+      },
       {
         title: "Evently",
         status: "Live",
