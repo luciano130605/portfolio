@@ -114,8 +114,9 @@ export const copy = {
           "Puntos por rapidez, y la mitad para quien dibuja",
           "Modo para jugar contra la compu y app instalable (PWA)",
         ],
-        tags: ["React", "TypeScript", "Canvas", "PWA"],
+        tags: ["React", "TypeScript", "Canvas", "Node.js", "WebSocket", "PWA"],
         image: "/projects/garabato.png",
+        repo: "https://github.com/luciano130605/garabato",
         live: "https://garabato-one.vercel.app/",
       },
       {
@@ -331,8 +332,9 @@ export const copy = {
           "Points for speed, with half going to the one who draws",
           "Play-against-the-computer mode and installable app (PWA)",
         ],
-        tags: ["React", "TypeScript", "Canvas", "PWA"],
+        tags: ["React", "TypeScript", "Canvas", "Node.js", "WebSocket", "PWA"],
         image: "/projects/garabato.png",
+        repo: "https://github.com/luciano130605/garabato",
         live: "https://garabato-one.vercel.app/",
       },
       {
