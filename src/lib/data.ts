@@ -69,26 +69,6 @@ export const copy = {
     clockLabel: "Hora local",
     footerNote: "Hecho en Buenos Aires",
     projects: [
-
-
-
-      {
-        title: "Evently",
-        status: "En línea",
-        kicker: "Página web",
-        desc: "Plataforma para crear y gestionar invitaciones digitales, entradas con código QR y diseños. Pensada para que un organizador arme el evento, lo comparta y controle el acceso desde un solo lugar.",
-        points: [
-          "Invitaciones digitales con diseño propio",
-          "Entradas con código QR",
-          "Confirmación de asistencia de los invitados",
-          "Escaneo de entradas desde el celular en la puerta",
-          "Gestión del evento en un solo tablero",
-        ],
-        tags: ["React", "JavaScript", "Supabase"],
-        image: "/projects/evently.png",
-        repo: "https://github.com/luciano130605/evently",
-        live: "https://evently.lucianodelapena.com/",
-      },
       {
         title: "Generador de contraseñas",
         status: "En línea",
@@ -290,24 +270,6 @@ export const copy = {
     clockLabel: "Local time",
     footerNote: "Made in Buenos Aires",
     projects: [
-
-      {
-        title: "Evently",
-        status: "Live",
-        kicker: "Website",
-        desc: "Platform for creating and managing digital invitations, QR code tickets, and custom designs. Built to help event organizers create, share, and manage their events and access control from a single place.",
-        points: [
-          "Custom-designed digital invitations",
-          "QR code ticket generation",
-          "Guest RSVP confirmation",
-          "Ticket scanning at the door from a phone",
-          "Centralized event management dashboard",
-        ],
-        tags: ["React", "JavaScript", "Supabase"],
-        image: "/projects/evently.png",
-        repo: "https://github.com/luciano130605/evently",
-        live: "https://evently.lucianodelapena.com/",
-      },
       {
         title: "Password Generator",
         status: "Live",
