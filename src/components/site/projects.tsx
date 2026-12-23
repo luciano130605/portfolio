@@ -1,4 +1,5 @@
-import { useEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { withTransition } from "@/lib/view-transition";
 import { cn } from "@/lib/utils";
 import { useProjectStrip } from "./use-project-strip";
 import { useSite } from "./site-provider";
@@ -42,7 +43,9 @@ function Shot({ project }: { project: Project }) {
         width={1920}
         height={1055}
         decoding="async"
-        className="aspect-[1920/1055] w-full object-cover object-top"
+        // La miniatura ya cargada se ve mientras llega la imagen grande.
+        style={{ backgroundImage: `url("${thumb(project)}")`, viewTransitionName: "project-shot" }}
+        className="aspect-[1920/1055] w-full bg-cover object-cover object-top"
       />
     </a>
   );
@@ -85,6 +88,31 @@ export function Projects() {
   const [open, setOpen] = useState<number | null>(null);
   const { stageRef, trackRef, active, ready, focusItem } = useProjectStrip(t.projects.length);
   const current = t.projects[active] ?? t.projects[0];
+
+  // La miniatura tocada viaja hasta ser la imagen grande, y vuelve a su lugar al cerrar.
+  const shotOf = (i: number) => trackRef.current?.children[i]?.querySelector("img");
+  const openProject = (i: number) => {
+    const img = shotOf(i);
+    if (img) img.style.viewTransitionName = "project-shot";
+    withTransition("project", () => {
+      if (img) img.style.viewTransitionName = "";
+      setOpen(i);
+    });
+  };
+  const closeProject = () => {
+    if (open === null) return;
+    const img = shotOf(open);
+    withTransition(
+      "project",
+      () => {
+        setOpen(null);
+        if (img) img.style.viewTransitionName = "project-shot";
+      },
+      () => {
+        if (img) img.style.viewTransitionName = "";
+      },
+    );
+  };
   const opened = open === null ? null : t.projects[open];
 
   return (
@@ -116,7 +144,7 @@ export function Projects() {
               onFocus={(e) => {
                 if (e.currentTarget.matches(":focus-visible")) focusItem(i);
               }}
-              onClick={() => setOpen(i)}
+              onClick={() => openProject(i)}
               className="block w-full bg-elevated"
             >
               <img
@@ -135,13 +163,13 @@ export function Projects() {
       </ul>
 
       <div className="pointer-events-none sticky bottom-0 bg-bg lg:static">
-        <div className="mx-auto min-h-[7.5rem] w-full max-w-[1120px] px-5 pt-3 pb-5 sm:px-8 lg:pb-8">
+        <div key={active} className="caption-in mx-auto min-h-[7.5rem] w-full max-w-[1120px] px-5 pt-3 pb-5 sm:px-8 lg:pb-8">
           <p className="text-[17px] leading-6 font-medium">{current.title}</p>
           <p className="line-clamp-3 max-w-[56ch] text-[17px] leading-6 text-muted">{summary(current)}</p>
         </div>
       </div>
 
-      <ProjectDialog project={opened} onClose={() => setOpen(null)} />
+      <ProjectDialog project={opened} onClose={closeProject} />
     </section>
   );
 }
@@ -150,9 +178,13 @@ function ProjectDialog({ project, onClose }: { project: Project | null | undefin
   const { t } = useSite();
   const ref = useRef<HTMLDialogElement>(null);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const dialog = ref.current;
-    if (!dialog || !project) return;
+    if (!dialog) return;
+    if (!project) {
+      if (dialog.open) dialog.close();
+      return;
+    }
     if (!dialog.open) dialog.showModal();
     dialog.scrollTop = 0;
     document.documentElement.style.overflow = "hidden";
@@ -166,8 +198,12 @@ function ProjectDialog({ project, onClose }: { project: Project | null | undefin
       ref={ref}
       aria-label={project?.title}
       onClose={onClose}
+      onCancel={(e) => {
+        e.preventDefault();
+        onClose();
+      }}
       onClick={(e) => {
-        if (e.target === e.currentTarget) e.currentTarget.close();
+        if (e.target === e.currentTarget) onClose();
       }}
       className="project-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[960px] overflow-y-auto overscroll-contain bg-bg text-fg"
     >
@@ -177,7 +213,7 @@ function ProjectDialog({ project, onClose }: { project: Project | null | undefin
             <h3 className="font-serif text-[1.6rem] leading-tight tracking-[-0.02em]">{project.title}</h3>
             <button
               type="button"
-              onClick={() => ref.current?.close()}
+              onClick={onClose}
               className="-mr-2 min-h-11 shrink-0 px-2 text-sm font-medium text-muted transition-colors hover:text-fg"
             >
               {t.cta.close}

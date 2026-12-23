@@ -2,13 +2,30 @@ import { profile } from "@/lib/data";
 import { CopyEmail } from "./copy-email";
 import { useSite } from "./site-provider";
 
+/**
+ * El contacto es el pie: queda fijo atrás de la página y se descubre al llegar al final. Va con el
+ * tema contrario. En pantallas muy bajas no se fija, para que nunca quede contenido tapado.
+ */
 export function Contact() {
-  const { t } = useSite();
+  const { t, theme } = useSite();
   return (
-    <section id="contacto" className="border-t border-line py-16 sm:py-24">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-12">
+    <footer
+      data-theme={theme === "dark" ? "light" : "dark"}
+      aria-labelledby="contacto-titulo"
+      onFocus={(e) => {
+        // Con el teclado se puede llegar acá mientras la página todavía lo tapa.
+        if (e.target.matches(":focus-visible")) window.scrollTo({ top: document.documentElement.scrollHeight });
+      }}
+      className="bottom-0 z-0 flex flex-col justify-between overflow-hidden bg-bg text-fg sm:min-h-[64svh] [@media(min-height:640px)]:sticky"
+    >
+      <div className="mx-auto grid w-full max-w-[1120px] gap-8 px-5 pt-14 pb-16 sm:px-8 sm:pt-20 lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)] lg:gap-12">
         <div>
-          <h2 className="font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.02em]">{t.sections.contacto}</h2>
+          <h2
+            id="contacto-titulo"
+            className="font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.02em]"
+          >
+            {t.sections.contacto}
+          </h2>
           {t.contactLead && <p className="mt-5 max-w-[36ch] text-muted">{t.contactLead}</p>}
         </div>
         <div>
@@ -27,9 +44,10 @@ export function Contact() {
               {t.cta.linkedin}
             </a>
           </div>
-          <p className="mt-10 text-sm text-subtle">{t.languages}</p>
+          <p className="mt-10 text-sm text-muted">{t.languages}</p>
         </div>
       </div>
-    </section>
+      <p className="footer-name text-center font-serif whitespace-nowrap">{profile.name}</p>
+    </footer>
   );
 }

@@ -7,6 +7,7 @@ import {
   useState,
   type ReactNode,
 } from "react";
+import { withTransition } from "@/lib/view-transition";
 import { copy, type Copy, type Lang, type Theme } from "@/lib/data";
 
 type SiteContextValue = {
@@ -66,7 +67,7 @@ export function SiteProvider({ children }: { children: ReactNode }) {
   }, [lang, setLang]);
 
   const toggleTheme = useCallback(() => {
-    setTheme(theme === "dark" ? "light" : "dark");
+    withTransition("theme", () => setTheme(theme === "dark" ? "light" : "dark"));
   }, [theme, setTheme]);
 
   const value = useMemo<SiteContextValue>(

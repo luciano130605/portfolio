@@ -3,16 +3,29 @@ import { CopyEmail } from "./copy-email";
 import { useSite } from "./site-provider";
 import { Sms } from "../icons/icons";
 
+// Cada letra sube desde atrás de su renglón. El nombre completo queda como texto para lectores.
+function Rise({ text, from }: { text: string; from: number }) {
+  return (
+    <span aria-hidden="true" className="rise">
+      {Array.from(text).map((char, i) => (
+        <span key={i} style={{ animationDelay: `${(from + i) * 28}ms` }}>
+          {char}
+        </span>
+      ))}
+    </span>
+  );
+}
+
 export function Hero() {
   const { t } = useSite();
 
   return (
     <section id="intro" className="grid gap-10 pt-32 pb-16 sm:pt-40 sm:pb-24 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] lg:items-end lg:gap-16">
-      <div className="hero-in">
+      <div>
         <h1 className="font-serif text-[clamp(3.4rem,10.5vw,8.25rem)] leading-[0.88] tracking-[-0.035em]">
-          {profile.shortName}
-          <br />
-          {profile.lastName}
+          <span className="sr-only">{profile.name}</span>
+          <Rise text={profile.shortName} from={0} />
+          <Rise text={profile.lastName} from={4} />
         </h1>
       </div>
 

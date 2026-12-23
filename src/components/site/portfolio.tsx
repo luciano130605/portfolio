@@ -1,4 +1,3 @@
-import { profile } from "@/lib/data";
 import { Contact } from "./contact";
 import { Courses } from "./courses";
 import { Education } from "./education";
@@ -24,22 +23,21 @@ export function Portfolio() {
 
       <Header activeId={activeId} />
 
-      <main className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <Hero />
-        <Projects />
-        <section className="grid gap-14 border-t border-line py-14 sm:py-20 lg:grid-cols-2 lg:gap-12">
-          <Education />
-          <Courses />
-        </section>
-        <Skills />
-        <Contact />
-      </main>
-
-      <footer className="mx-auto max-w-[1120px] px-5 sm:px-8">
-        <div className="flex flex-wrap justify-between gap-2 border-t border-line py-8 text-sm text-muted">
-        <span>{profile.name}</span>
-        </div>
-      </footer>
+      {/* La página tapa el pie, que queda fijo atrás y se descubre al llegar al final. */}
+      <div className="relative z-10 bg-bg">
+        <main className="mx-auto max-w-[1120px] px-5 sm:px-8">
+          <Hero />
+          <Projects />
+          <section className="grid gap-14 border-t border-line py-14 sm:py-20 lg:grid-cols-2 lg:gap-12">
+            <Education />
+            <Courses />
+          </section>
+          <Skills />
+        </main>
+        {/* Destino del menú: el pie está fijo, así que el ancla va al final de la página. */}
+        <div id="contacto" />
+      </div>
+      <Contact />
     </div>
   );
 }

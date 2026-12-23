@@ -113,7 +113,8 @@ export function useProjectStrip(count: number) {
     };
 
     const onMove = (e: PointerEvent) => {
-      if (!wide.matches) return;
+      // La ventana de detalle vive adentro de la sección: ahí el mouse no mueve la tira.
+      if (!wide.matches || (e.target as Element).closest("dialog")) return;
       const r = track.getBoundingClientRect();
       aim((e.clientX - r.left - GAP) / (r.width - GAP * 2), 1);
     };
