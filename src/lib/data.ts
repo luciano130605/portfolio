@@ -133,6 +133,7 @@ export const copy = {
         ],
         tags: ["HTML", "CSS", "JavaScript", "Web Speech", "PWA"],
         image: "/projects/truco.png",
+        repo: "https://github.com/luciano130605/truco",
         live: "https://truco.lucianodelapena.com/",
       },
       {
@@ -367,6 +368,7 @@ export const copy = {
         ],
         tags: ["HTML", "CSS", "JavaScript", "Web Speech", "PWA"],
         image: "/projects/truco.png",
+        repo: "https://github.com/luciano130605/truco",
         live: "https://truco.lucianodelapena.com/",
       },
       {
