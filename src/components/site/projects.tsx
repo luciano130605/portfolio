@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from "react";
 import { cn } from "@/lib/utils";
-import { Section } from "./section";
+import { useProjectStrip } from "./use-project-strip";
 import { useSite } from "./site-provider";
 import type { Copy } from "@/lib/data";
 
@@ -9,6 +9,10 @@ type Project = Copy["projects"][number];
 const isLive = (status: string) => status === "En línea" || status === "Live";
 const isWip = (status: string) => status === "En desarrollo" || status === "In Development";
 const liveUrl = (project: Project) => ("live" in project ? project.live : undefined);
+const thumb = (project: Project) =>
+  project.image.replace("/projects/", "/projects/thumbs/").replace(".png", ".webp");
+// Una sola línea para el pie de la tira: la primera oración de la descripción.
+const summary = (project: Project) => project.desc.split(/(?<=\.)\s/)[0];
 const repoUrl = (project: Project) => ("repo" in project ? project.repo : undefined);
 
 function Status({ project }: { project: Project }) {
@@ -23,23 +27,21 @@ function Status({ project }: { project: Project }) {
   );
 }
 
-function Shot({ project, eager }: { project: Project; eager?: boolean }) {
+function Shot({ project }: { project: Project }) {
   return (
     <a
       href={liveUrl(project) ?? repoUrl(project)}
       target="_blank"
       rel="noopener noreferrer"
       tabIndex={-1}
-      className="block overflow-hidden rounded-xl border border-line bg-elevated"
+      className="block bg-elevated"
     >
       <img
         src={project.image}
         alt={project.title}
         width={1920}
         height={1055}
-        loading={eager ? "eager" : "lazy"}
         decoding="async"
-        draggable={false}
         className="aspect-[1920/1055] w-full object-cover object-top"
       />
     </a>
@@ -80,249 +82,117 @@ function Details({ project }: { project: Project }) {
 
 export function Projects() {
   const { t } = useSite();
-  const [active, setActive] = useState(0);
-  const current = t.projects[Math.min(active, t.projects.length - 1)];
+  const [open, setOpen] = useState<number | null>(null);
+  const { stageRef, trackRef, active, ready, focusItem } = useProjectStrip(t.projects.length);
+  const current = t.projects[active] ?? t.projects[0];
+  const opened = open === null ? null : t.projects[open];
 
   return (
-    <Section id="proyectos" title={t.sections.proyectos}>
-      {/* Escritorio: índice + vista previa fija */}
-      <div className="hidden gap-12 lg:grid lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-        <ul className="border-t border-line" role="tablist" aria-orientation="vertical">
-          {t.projects.map((project, i) => {
-            const selected = i === active;
-            return (
-              <li key={project.title} className="border-b border-line">
-                <button
-                  type="button"
-                  role="tab"
-                  aria-selected={selected}
-                  aria-controls="project-panel"
-                  onClick={() => setActive(i)}
-                  onMouseEnter={() => setActive(i)}
-                  onFocus={() => setActive(i)}
-                  className="group flex w-full items-baseline justify-between gap-4 py-5 text-left"
-                >
-                  <span
-                    className={cn(
-                      "relative font-serif text-[2rem] leading-tight tracking-[-0.02em] transition-[color,transform] duration-200",
-                      selected ? "translate-x-4 text-fg" : "text-muted group-hover:text-fg",
-                    )}
-                  >
-                    <span
-                      aria-hidden="true"
-                      className={cn(
-                        "absolute top-1/2 -left-4 h-[2px] w-2.5 -translate-y-1/2 bg-accent transition-opacity duration-200",
-                        selected ? "opacity-100" : "opacity-0",
-                      )}
-                    />
-                    {project.title}
-                  </span>
-                  <span className="shrink-0 text-sm text-muted">
-                    {project.kicker}
-                  </span>
-                </button>
-              </li>
-            );
-          })}
-        </ul>
+    <section
+      id="proyectos"
+      ref={stageRef}
+      className="relative -scroll-mt-4 ml-[calc(50%-50vw)] w-screen border-t border-line lg:flex lg:h-[calc(100svh-4rem)] lg:max-h-[960px] lg:min-h-[560px] lg:flex-col"
+    >
+      <div className="mx-auto w-full max-w-[1120px] px-5 pt-14 sm:px-8 lg:pt-10">
+        <h2 className="font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.02em]">
+          {t.sections.proyectos}
+        </h2>
+      </div>
 
-        <div id="project-panel" role="tabpanel" className="sticky top-24 self-start">
-          <div key={current.title} className="panel-in">
-            <Shot project={current} eager />
-            <div className="mt-5 flex items-center justify-between gap-4 text-sm text-muted">
-              <span>{current.kicker}</span>
-              <Status project={current} />
-            </div>
-            <Details project={current} />
-          </div>
+      {/* Escritorio: tira horizontal que sigue al mouse. Celular: columna que sigue al scroll. */}
+      <ul
+        ref={trackRef}
+        className={cn(
+          "relative my-10 transition-opacity duration-300 lg:my-0 lg:min-h-0 lg:flex-1",
+          ready ? "opacity-100" : "opacity-0",
+        )}
+      >
+        {t.projects.map((project, i) => (
+          <li key={project.image} className="absolute top-0 left-0 origin-top-left">
+            <button
+              type="button"
+              aria-label={project.title}
+              aria-haspopup="dialog"
+              onFocus={(e) => {
+                if (e.currentTarget.matches(":focus-visible")) focusItem(i);
+              }}
+              onClick={() => setOpen(i)}
+              className="block w-full bg-elevated"
+            >
+              <img
+                src={thumb(project)}
+                alt=""
+                width={1200}
+                height={659}
+                loading="lazy"
+                decoding="async"
+                draggable={false}
+                className="block aspect-[1920/1055] w-full object-cover object-top"
+              />
+            </button>
+          </li>
+        ))}
+      </ul>
+
+      <div className="pointer-events-none sticky bottom-0 bg-bg lg:static">
+        <div className="mx-auto min-h-[7.5rem] w-full max-w-[1120px] px-5 pt-3 pb-5 sm:px-8 lg:pb-8">
+          <p className="text-[17px] leading-6 font-medium">{current.title}</p>
+          <p className="line-clamp-3 max-w-[56ch] text-[17px] leading-6 text-muted">{summary(current)}</p>
         </div>
       </div>
 
-      {/* Celular y tablet: proyectos que se deslizan con el dedo */}
-      <MobileCarousel projects={t.projects} />
-    </Section>
+      <ProjectDialog project={opened} onClose={() => setOpen(null)} />
+    </section>
   );
 }
 
-function MobileCarousel({ projects }: { projects: readonly Project[] }) {
-  const { lang } = useSite();
-  const viewport = useRef<HTMLDivElement>(null);
-  const trackRef = useRef<HTMLUListElement>(null);
-  const [index, setIndex] = useState(0);
-  const indexRef = useRef(0);
-  const last = projects.length - 1;
-
-  // Pasa de a un proyecto por gesto. La posición va en % del ancho, así al girar el celular
-  // queda centrado igual. El alto acompaña al proyecto que se ve.
-  const place = (dx = 0, animate = true) => {
-    const track = trackRef.current;
-    if (!track) return;
-    track.style.transition = animate ? "transform 420ms cubic-bezier(0.22, 0.8, 0.2, 1)" : "none";
-    track.style.transform = `translate3d(calc(${-indexRef.current * 100}% + ${dx}px), 0, 0)`;
-  };
-
-  const fitHeight = () => {
-    const vp = viewport.current;
-    const item = trackRef.current?.children[indexRef.current] as HTMLElement | undefined;
-    if (vp && item) vp.style.height = `${item.offsetHeight}px`;
-  };
-
-  const goTo = (i: number) => {
-    const next = Math.max(0, Math.min(last, i));
-    indexRef.current = next;
-    setIndex(next);
-    place(0, true);
-    fitHeight();
-  };
+function ProjectDialog({ project, onClose }: { project: Project | null | undefined; onClose: () => void }) {
+  const { t } = useSite();
+  const ref = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
-    const vp = viewport.current;
-    const track = trackRef.current;
-    if (!vp || !track) return;
-    place(0, false);
-    fitHeight();
-    const ro = new ResizeObserver(() => fitHeight());
-    Array.from(track.children).forEach((c) => ro.observe(c));
-
-    let startX = 0;
-    let startY = 0;
-    let startT = 0;
-    let dx = 0;
-    let mode: "idle" | "pending" | "drag" | "scroll" = "idle";
-    let frame = 0;
-    let moved = false;
-
-    const onDown = (e: PointerEvent) => {
-      if (e.pointerType === "mouse" && e.button !== 0) return;
-      startX = e.clientX;
-      startY = e.clientY;
-      startT = performance.now();
-      dx = 0;
-      moved = false;
-      mode = "pending";
-    };
-    const onMove = (e: PointerEvent) => {
-      if (mode === "idle" || mode === "scroll") return;
-      const mx = e.clientX - startX;
-      const my = e.clientY - startY;
-      if (mode === "pending") {
-        if (Math.abs(mx) < 6 && Math.abs(my) < 6) return;
-        if (Math.abs(my) > Math.abs(mx)) {
-          mode = "scroll";
-          return;
-        }
-        mode = "drag";
-        moved = true;
-        vp.setPointerCapture(e.pointerId);
-      }
-      const atEdge = (indexRef.current === 0 && mx > 0) || (indexRef.current === last && mx < 0);
-      dx = atEdge ? mx / 3 : mx;
-      if (!frame)
-        frame = requestAnimationFrame(() => {
-          frame = 0;
-          place(dx, false);
-        });
-    };
-    const onUp = () => {
-      if (mode === "drag") {
-        const w = vp.clientWidth || 1;
-        const speed = Math.abs(dx) / Math.max(1, performance.now() - startT);
-        let next = indexRef.current;
-        if (Math.abs(dx) > w * 0.18 || (speed > 0.35 && Math.abs(dx) > 20)) next += dx < 0 ? 1 : -1;
-        cancelAnimationFrame(frame);
-        frame = 0;
-        goTo(next);
-      }
-      mode = "idle";
-    };
-    // Si fue un arrastre, que no abra el link de la imagen.
-    const onClick = (e: MouseEvent) => {
-      if (moved) {
-        e.preventDefault();
-        e.stopPropagation();
-        moved = false;
-      }
-    };
-
-    // Que el navegador no arrastre el link o la imagen en lugar de pasar de proyecto.
-    const onDragStart = (e: DragEvent) => e.preventDefault();
-
-    vp.addEventListener("pointerdown", onDown);
-    vp.addEventListener("dragstart", onDragStart);
-    vp.addEventListener("pointermove", onMove);
-    vp.addEventListener("pointerup", onUp);
-    vp.addEventListener("pointercancel", onUp);
-    vp.addEventListener("click", onClick, true);
+    const dialog = ref.current;
+    if (!dialog || !project) return;
+    if (!dialog.open) dialog.showModal();
+    dialog.scrollTop = 0;
+    document.documentElement.style.overflow = "hidden";
     return () => {
-      ro.disconnect();
-      cancelAnimationFrame(frame);
-      vp.removeEventListener("pointerdown", onDown);
-      vp.removeEventListener("dragstart", onDragStart);
-      vp.removeEventListener("pointermove", onMove);
-      vp.removeEventListener("pointerup", onUp);
-      vp.removeEventListener("pointercancel", onUp);
-      vp.removeEventListener("click", onClick, true);
+      document.documentElement.style.overflow = "";
     };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [last]);
+  }, [project]);
 
   return (
-    <div className="lg:hidden">
-      <div className="mb-5 flex items-center justify-between gap-4 text-sm text-muted">
-        <span className="tabular-nums">
-          {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}
-        </span>
-        <span>{lang === "es" ? "Deslizá para ver más" : "Swipe to see more"}</span>
-      </div>
-
-      <div
-        ref={viewport}
-        className="-mx-5 touch-pan-y overflow-hidden transition-[height] duration-300 ease-out select-none sm:-mx-8"
-      >
-        <ul
-          ref={trackRef}
-          className="flex items-start will-change-transform"
-          aria-label={lang === "es" ? "Proyectos" : "Projects"}
-        >
-          {projects.map((project, i) => (
-            <li
-              key={project.title}
-              className="w-full shrink-0 px-5 sm:px-8"
-              aria-roledescription="slide"
-              aria-label={`${i + 1} / ${projects.length}`}
-              aria-hidden={i !== index}
-              inert={i !== index ? true : undefined}
+    <dialog
+      ref={ref}
+      aria-label={project?.title}
+      onClose={onClose}
+      onClick={(e) => {
+        if (e.target === e.currentTarget) e.currentTarget.close();
+      }}
+      className="project-dialog m-auto max-h-[calc(100dvh-2rem)] w-[calc(100vw-2rem)] max-w-[960px] overflow-y-auto overscroll-contain bg-bg text-fg"
+    >
+      {project && (
+        <div>
+          <div className="sticky top-0 z-10 flex items-center justify-between gap-4 border-b border-line bg-bg px-5 py-3 sm:px-8">
+            <h3 className="font-serif text-[1.6rem] leading-tight tracking-[-0.02em]">{project.title}</h3>
+            <button
+              type="button"
+              onClick={() => ref.current?.close()}
+              className="-mr-2 min-h-11 shrink-0 px-2 text-sm font-medium text-muted transition-colors hover:text-fg"
             >
-              <div className="flex items-baseline justify-between gap-4 border-t border-line pt-4">
-                <h3 className="font-serif text-[1.9rem] leading-tight tracking-[-0.02em]">{project.title}</h3>
-                <span className="shrink-0 text-sm text-muted">
-                  <Status project={project} />
-                </span>
-              </div>
-              <p className="mt-1 mb-5 text-sm text-muted">{project.kicker}</p>
-              {/* La imagen del proyecto vecino ya está cargada antes de llegar a él. */}
-              <Shot project={project} eager={Math.abs(i - index) <= 1} />
-              <Details project={project} />
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="mt-8 flex flex-wrap justify-center gap-2">
-        {projects.map((project, i) => (
-          <button
-            key={project.title}
-            type="button"
-            onClick={() => goTo(i)}
-            aria-label={project.title}
-            aria-current={i === index ? "true" : undefined}
-            className={cn(
-              "h-1.5 rounded-full transition-all duration-200",
-              i === index ? "w-6 bg-fg" : "w-1.5 bg-line2",
-            )}
-          />
-        ))}
-      </div>
-    </div>
+              {t.cta.close}
+            </button>
+          </div>
+          <Shot project={project} />
+          <div className="px-5 pt-5 pb-8 sm:px-8">
+            <div className="flex items-center justify-between gap-4 text-sm text-muted">
+              <span>{project.kicker}</span>
+              <Status project={project} />
+            </div>
+            <Details project={project} />
+          </div>
+        </div>
+      )}
+    </dialog>
   );
 }
