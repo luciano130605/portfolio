@@ -127,7 +127,7 @@ export const copy = {
         points: [
           "Sumar, restar y deshacer, con nombres de equipo editables",
           "Anotar por voz con el micrófono, pensado para Safari en iPhone",
-          "Historial de partidas y tabla de cuánto vale cada canto",
+          "Historial de partidas y cuánto vale cada canto en escalera",
           "Pantalla con el valor de las cartas y una mesa animada de truco y envido",
           "Se instala como app (PWA) y anda sin internet",
         ],
@@ -362,7 +362,7 @@ export const copy = {
         points: [
           "Add, subtract, and undo, with editable team names",
           "Voice scoring with the microphone, designed for Safari on iPhone",
-          "Game history and a table of what each call is worth",
+          "Game history and what each call is worth, shown as a staircase",
           "Card values screen with an animated table for truco and envido",
           "Installable as an app (PWA) and works offline",
         ],
