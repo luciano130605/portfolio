@@ -137,7 +137,7 @@ export const copy = {
         live: "https://truco.lucianodelapena.com/",
       },
       {
-        title: "Radio del barrio",
+        title: "Radio mundial",
         status: "En línea",
         kicker: "Página web",
         desc: "Página para escuchar radios en vivo de 58 ciudades. Bajás por la lista o girás la Tierra, y suena una radio del lugar al que llegaste.",
@@ -148,7 +148,7 @@ export const copy = {
           "Buscador de ciudades con la hora de cada lugar",
         ],
         tags: ["HTML", "CSS", "JavaScript", "WebGL", "Web Audio"],
-        image: "/projects/radio.png",
+        image: "/projects/radio-mundial.png",
         live: "https://radio-del-barrio.vercel.app/",
       },
       {
@@ -387,7 +387,7 @@ export const copy = {
         live: "https://truco.lucianodelapena.com/",
       },
       {
-        title: "Radio del barrio",
+        title: "Radio mundial",
         status: "Live",
         kicker: "Website",
         desc: "Website for listening to live radio from 58 cities. Scroll the list or spin the Earth, and a station from the place you land on starts playing.",
@@ -398,7 +398,7 @@ export const copy = {
           "City search with the local time of each place",
         ],
         tags: ["HTML", "CSS", "JavaScript", "WebGL", "Web Audio"],
-        image: "/projects/radio.png",
+        image: "/projects/radio-mundial.png",
         live: "https://radio-del-barrio.vercel.app/",
       },
       {
