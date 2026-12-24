@@ -151,7 +151,7 @@ export const copy = {
         tags: ["React", "TypeScript", "WebGL", "Web Audio", "PWA"],
         image: "/projects/radio-mundial.png",
         repo: "https://github.com/luciano130605/radio-mundial",
-        live: "https://radio-del-barrio.vercel.app/",
+        live: "https://radio.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
@@ -403,7 +403,7 @@ export const copy = {
         tags: ["React", "TypeScript", "WebGL", "Web Audio", "PWA"],
         image: "/projects/radio-mundial.png",
         repo: "https://github.com/luciano130605/radio-mundial",
-        live: "https://radio-del-barrio.vercel.app/",
+        live: "https://radio.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
