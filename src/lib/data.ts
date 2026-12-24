@@ -137,6 +137,21 @@ export const copy = {
         live: "https://truco.lucianodelapena.com/",
       },
       {
+        title: "Radio del barrio",
+        status: "En línea",
+        kicker: "Página web",
+        desc: "Página para escuchar radios en vivo de 58 ciudades. Bajás por la lista o girás la Tierra, y suena una radio del lugar al que llegaste.",
+        points: [
+          "Globo en 3D con WebGL, que gira hasta la ciudad elegida",
+          "Emisoras fijas en cada ciudad y más opciones de Radio Browser, un directorio libre",
+          "Si una radio no abre, pasa sola a la siguiente",
+          "Buscador de ciudades con la hora de cada lugar",
+        ],
+        tags: ["HTML", "CSS", "JavaScript", "WebGL", "Web Audio"],
+        image: "/projects/radio.png",
+        live: "https://radio-del-barrio.vercel.app/",
+      },
+      {
         title: "La Esquina",
         status: "En línea",
         kicker: "Página web",
@@ -370,6 +385,21 @@ export const copy = {
         image: "/projects/truco.png",
         repo: "https://github.com/luciano130605/truco",
         live: "https://truco.lucianodelapena.com/",
+      },
+      {
+        title: "Radio del barrio",
+        status: "Live",
+        kicker: "Website",
+        desc: "Website for listening to live radio from 58 cities. Scroll the list or spin the Earth, and a station from the place you land on starts playing.",
+        points: [
+          "3D globe in WebGL that turns to the chosen city",
+          "Fixed stations for every city, plus more from Radio Browser, an open directory",
+          "If a station doesn't open, it moves on to the next one",
+          "City search with the local time of each place",
+        ],
+        tags: ["HTML", "CSS", "JavaScript", "WebGL", "Web Audio"],
+        image: "/projects/radio.png",
+        live: "https://radio-del-barrio.vercel.app/",
       },
       {
         title: "La Esquina",
