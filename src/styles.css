@@ -91,6 +91,21 @@
 .rise > span { display: inline-block; white-space: pre; animation: rise 800ms cubic-bezier(0.23, 1, 0.32, 1) both; }
 @keyframes rise { from { transform: translateY(115%); } to { transform: none; } }
 
+/* Copiar email: las hojas se borran y el tilde se dibuja. */
+.copy-icon { stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.copy-icon path {
+  stroke-dasharray: 1 1.2; stroke-dashoffset: 0;
+  transition: stroke-dashoffset 420ms 200ms cubic-bezier(0.65, 0, 0.35, 1), opacity 60ms 200ms;
+}
+.copy-icon .copy-check { stroke-width: 2; stroke-dashoffset: 1.1; opacity: 0; transition: stroke-dashoffset 220ms cubic-bezier(0.65, 0, 0.35, 1), opacity 60ms 170ms; }
+[data-copied] .copy-icon path { stroke-dashoffset: 1.1; opacity: 0; transition: stroke-dashoffset 260ms cubic-bezier(0.65, 0, 0.35, 1), opacity 60ms 210ms; }
+[data-copied] .copy-icon .copy-check { stroke-dashoffset: 0; opacity: 1; transition: stroke-dashoffset 380ms 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 40ms 200ms; }
+.copy-label { display: inline-grid; text-align: left; }
+.copy-label > span { grid-area: 1 / 1; transition: opacity 180ms, translate 320ms cubic-bezier(0.22, 1, 0.36, 1); }
+.copy-label > span:last-child { opacity: 0; translate: 0 6px; }
+[data-copied] .copy-label > span:first-child { opacity: 0; translate: 0 -6px; }
+[data-copied] .copy-label > span:last-child { opacity: 1; translate: none; }
+
 .caption-in { animation: caption-in 300ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 @keyframes caption-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
 
@@ -122,4 +137,7 @@ html[data-vt="theme"]::view-transition-old(root) { animation: none; }
 html[data-vt="theme"]::view-transition-new(root) { animation: curtain 750ms cubic-bezier(0.4, 0, 0.2, 1) both; mix-blend-mode: normal; }
 @keyframes curtain { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
 
-@media (prefers-reduced-motion: reduce) { .rise > span, .caption-in { animation: none; } .link { transition: none; } }
+@media (prefers-reduced-motion: reduce) {
+  .rise > span, .caption-in { animation: none; }
+  .link, .copy-icon path, .copy-icon .copy-check, [data-copied] .copy-icon path, [data-copied] .copy-icon .copy-check, .copy-label > span { transition: none; }
+}
