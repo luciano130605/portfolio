@@ -141,7 +141,9 @@ export const copy = {
         kicker: "Página web",
         desc: "Tienda de perfumes y decants, con quince perfumes apoyados en estantes y sus notas. Es una demo: los precios y el stock son inventados y no representa a las marcas.",
         points: [
-          "Buscador, orden por marca, precio o nombre, y filtros por aroma, nota, marca, precio y tamaño",
+          "Buscador que suma notas, marcas y aromas como fichas y entiende errores de tipeo",
+          "Header que al bajar se vuelve un estante con los perfumes de la lista",
+          "Orden por marca, precio o nombre, y filtros por aroma, nota, marca, precio y tamaño",
           "Ficha con las notas de salida, corazón y fondo, y perfumes parecidos según lo que comparten",
           "Cada perfume en frasco o en decant de 3, 5 o 10 ml",
           "Carrito y compra simulada de punta a punta",
@@ -359,7 +361,9 @@ export const copy = {
         kicker: "Website",
         desc: "Online store for perfumes and decants, with fifteen perfumes standing on shelves along with their notes. It is a demo: prices and stock are made up, and it does not represent the brands.",
         points: [
-          "Search, sorting by brand, price or name, and filters by scent, note, brand, price and size",
+          "Search that adds notes, brands and scents as chips and understands typos",
+          "Header that turns into a shelf with the listed perfumes as you scroll down",
+          "Sorting by brand, price or name, and filters by scent, note, brand, price and size",
           "Perfume page with top, heart and base notes, plus similar perfumes based on what they share",
           "Every perfume as a full bottle or as a 3, 5 or 10 ml decant",
           "Cart and a simulated checkout from start to finish",
