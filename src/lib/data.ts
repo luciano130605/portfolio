@@ -149,7 +149,7 @@ export const copy = {
         ],
         tags: ["JavaScript", "HTML", "CSS"],
         image: "/projects/perfumes.png",
-        live: "https://tienda-perfumes-six.vercel.app/",
+        live: "https://perfumes.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
@@ -367,7 +367,7 @@ export const copy = {
         ],
         tags: ["JavaScript", "HTML", "CSS"],
         image: "/projects/perfumes.png",
-        live: "https://tienda-perfumes-six.vercel.app/",
+        live: "https://perfumes.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
