@@ -120,7 +120,7 @@ export const copy = {
         live: "https://traemeropa.lucianodelapena.com/",
       },
       {
-        title: "Toma y Daca",
+        title: "Tienda de autos",
         status: "En línea",
         kicker: "Página web",
         desc: "Tienda de una concesionaria de autos 0 km y usados, con tu auto en parte de pago, cuotas y compra online. Es una demo: el local, los precios y el stock son inventados.",
@@ -322,7 +322,7 @@ export const copy = {
         live: "https://traemeropa.lucianodelapena.com/",
       },
       {
-        title: "Toma y Daca",
+        title: "Car Store",
         status: "Live",
         kicker: "Website",
         desc: "Online store for a car dealership with new and used cars, trade-ins, installments and online checkout. It is a demo: the dealership, prices and stock are made up.",
