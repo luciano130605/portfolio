@@ -133,7 +133,7 @@ export const copy = {
         ],
         tags: ["JavaScript", "HTML", "CSS"],
         image: "/projects/concesionaria.png",
-        live: "https://toma-y-daca.vercel.app/",
+        live: "https://concesionaria.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
@@ -335,7 +335,7 @@ export const copy = {
         ],
         tags: ["JavaScript", "HTML", "CSS"],
         image: "/projects/concesionaria.png",
-        live: "https://toma-y-daca.vercel.app/",
+        live: "https://concesionaria.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
