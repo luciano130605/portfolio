@@ -1,4 +1,4 @@
-import { useLayoutEffect, useRef, useState } from "react";
+import { useLayoutEffect, useRef, useState, type KeyboardEvent } from "react";
 import { withTransition } from "@/lib/view-transition";
 import { cn } from "@/lib/utils";
 import { useProjectStrip } from "./use-project-strip";
@@ -14,6 +14,7 @@ const thumb = (project: Project) =>
   project.image.replace("/projects/", "/projects/thumbs/").replace(".png", ".webp");
 // Una sola línea para el pie de la tira: la primera oración de la descripción.
 const summary = (project: Project) => project.desc.split(/(?<=\.)\s/)[0];
+const isDemo = (project: Project) => "demo" in project;
 const repoUrl = (project: Project) => ("repo" in project ? project.repo : undefined);
 
 function Status({ project }: { project: Project }) {
@@ -83,11 +84,18 @@ function Details({ project }: { project: Project }) {
   );
 }
 
+const groups = ["propios", "demos"] as const;
+type Group = (typeof groups)[number];
+// Las demos son menos: cada miniatura es más ancha para que la tira llene la pantalla.
+const strip = { propios: { part: 0.18, boost: 1.2 }, demos: { part: 0.226, boost: 0.8 } };
+
 export function Projects() {
   const { t } = useSite();
+  const [group, setGroup] = useState<Group>("propios");
   const [open, setOpen] = useState<number | null>(null);
-  const { stageRef, trackRef, active, ready, focusItem } = useProjectStrip(t.projects.length);
-  const current = t.projects[active] ?? t.projects[0];
+  const list: Project[] = t.projects.filter((project) => isDemo(project) === (group === "demos"));
+  const { stageRef, trackRef, active, ready, focusItem } = useProjectStrip(list.length, strip[group]);
+  const current = list[active] ?? list[0];
 
   // La miniatura tocada viaja hasta ser la imagen grande, y vuelve a su lugar al cerrar.
   const shotOf = (i: number) => trackRef.current?.children[i]?.querySelector("img");
@@ -113,7 +121,7 @@ export function Projects() {
       },
     );
   };
-  const opened = open === null ? null : t.projects[open];
+  const opened = open === null ? null : list[open];
 
   return (
     <section
@@ -122,20 +130,23 @@ export function Projects() {
       className="relative -scroll-mt-4 ml-[calc(50%-50vw)] w-screen border-t border-line lg:flex lg:h-[calc(100svh-4rem)] lg:max-h-[960px] lg:min-h-[560px] lg:flex-col"
     >
       <div className="mx-auto w-full max-w-[1120px] px-5 pt-14 sm:px-8 lg:pt-10">
-        <h2 className="font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.02em]">
-          {t.sections.proyectos}
-        </h2>
+        <h2 className="sr-only">{t.sections.proyectos}</h2>
+        <GroupTabs group={group} setGroup={setGroup} />
       </div>
 
       {/* Escritorio: tira horizontal que sigue al mouse. Celular: columna que sigue al scroll. */}
       <ul
+        key={group}
         ref={trackRef}
+        id="proyectos-tira"
+        aria-label={t.sections[group]}
+        data-group={group}
         className={cn(
-          "relative my-10 transition-opacity duration-300 lg:my-0 lg:min-h-0 lg:flex-1",
+          "strip-in relative my-10 transition-opacity duration-300 lg:my-0 lg:min-h-0 lg:flex-1",
           ready ? "opacity-100" : "opacity-0",
         )}
       >
-        {t.projects.map((project, i) => (
+        {list.map((project, i) => (
           <li key={project.image} className="absolute top-0 left-0 origin-top-left">
             <button
               type="button"
@@ -163,7 +174,7 @@ export function Projects() {
       </ul>
 
       <div className="pointer-events-none sticky bottom-0 bg-bg lg:static">
-        <div key={active} className="caption-in mx-auto min-h-[7.5rem] w-full max-w-[1120px] px-5 pt-3 pb-5 sm:px-8 lg:pb-8">
+        <div key={`${group}-${active}`} className="caption-in mx-auto min-h-[7.5rem] w-full max-w-[1120px] px-5 pt-3 pb-5 sm:px-8 lg:pb-8">
           <p className="text-[17px] leading-6 font-medium">{current.title}</p>
           <p className="line-clamp-3 max-w-[56ch] text-[17px] leading-6 text-muted">{summary(current)}</p>
         </div>
@@ -171,6 +182,40 @@ export function Projects() {
 
       <ProjectDialog project={opened} onClose={closeProject} />
     </section>
+  );
+}
+
+// El título elige qué tira se ve: proyectos propios o demos de locales.
+function GroupTabs({ group, setGroup }: { group: Group; setGroup: (group: Group) => void }) {
+  const { t } = useSite();
+  const onKeyDown = (e: KeyboardEvent<HTMLDivElement>) => {
+    const next = { ArrowLeft: "propios", Home: "propios", ArrowRight: "demos", End: "demos" }[e.key] as Group | undefined;
+    if (!next) return;
+    e.preventDefault();
+    setGroup(next);
+    e.currentTarget.querySelector<HTMLElement>(`[data-tab="${next}"]`)?.focus();
+  };
+  return (
+    <div role="tablist" aria-label={t.sections.proyectos} onKeyDown={onKeyDown} className="-my-2 flex flex-wrap gap-x-10">
+      {groups.map((id) => (
+        <button
+          key={id}
+          type="button"
+          role="tab"
+          data-tab={id}
+          aria-selected={group === id}
+          aria-controls="proyectos-tira"
+          tabIndex={group === id ? 0 : -1}
+          onClick={() => setGroup(id)}
+          className={cn(
+            "min-h-11 py-2 text-left font-serif text-[clamp(1.9rem,3.6vw,2.6rem)] leading-none tracking-[-0.02em] transition-colors duration-300",
+            group === id ? "text-fg" : "text-muted hover:text-fg",
+          )}
+        >
+          {t.sections[id]}
+        </button>
+      ))}
+    </div>
   );
 }
 

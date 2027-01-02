@@ -43,7 +43,8 @@ export const copy = {
     },
     sections: {
       proyectos: "Proyectos",
-      proyectosNote: "Seleccionado",
+      propios: "Proyectos propios",
+      demos: "Demos de locales",
       educacion: "Educación",
       cursos: "Cursos y certificaciones",
       habilidades: "Habilidades",
@@ -107,6 +108,7 @@ export const copy = {
         title: "Traeme Ropa",
         status: "En línea",
         kicker: "Página web",
+        demo: true,
         desc: "Demo de una tienda de ropa, de punta a punta. Recorrés las prendas en una pared que se arrastra, comprás con un pago de prueba y manejás todo desde el mostrador del dueño. No vende ni cobra.",
         points: [
           "Pared de prendas que se arrastra y se filtra desde el buscador",
@@ -123,6 +125,7 @@ export const copy = {
         title: "Tienda de autos",
         status: "En línea",
         kicker: "Página web",
+        demo: true,
         desc: "Tienda de una concesionaria de autos 0 km y usados, con tu auto en parte de pago, cuotas y compra online. Es una demo: el local, los precios y el stock son inventados.",
         points: [
           "Catálogo con buscador y filtros por precio, carrocería, marca, caja y potencia",
@@ -139,6 +142,7 @@ export const copy = {
         title: "Tienda de perfumes",
         status: "En línea",
         kicker: "Página web",
+        demo: true,
         desc: "Tienda de perfumes y decants, con quince perfumes apoyados en estantes y sus notas. Es una demo: los precios y el stock son inventados y no representa a las marcas.",
         points: [
           "Buscador que suma notas, marcas y aromas como fichas y entiende errores de tipeo",
@@ -152,6 +156,23 @@ export const copy = {
         tags: ["JavaScript", "HTML", "CSS"],
         image: "/projects/perfumes.png",
         live: "https://perfumes.lucianodelapena.com/",
+      },
+      {
+        title: "Tienda de iPhones",
+        status: "En línea",
+        kicker: "Página web",
+        demo: true,
+        desc: "Tienda de iPhones nuevos y usados, con tu iPhone en parte de pago. Es una demo: el local, los precios y el stock son inventados.",
+        points: [
+          "Cada iPhone se ve entero sobre su color, y al tocarlo crece hasta su ficha",
+          "Filtros por nuevo o usado, modelo, memoria, batería y precio, y buscador",
+          "En los usados, el estado de la batería y las marcas señaladas sobre la foto",
+          "Cotización de tu iPhone, del 11 en adelante, que se descuenta del total",
+          "Cuotas, retiro o envío, y compra simulada de punta a punta",
+        ],
+        tags: ["JavaScript", "HTML", "CSS"],
+        image: "/projects/iphones.png",
+        live: "https://tienda-iphones-five.vercel.app/",
       },
       {
         title: "La Esquina",
@@ -263,7 +284,8 @@ export const copy = {
     },
     sections: {
       proyectos: "Work",
-      proyectosNote: "Selected",
+      propios: "Personal projects",
+      demos: "Store demos",
       educacion: "Education",
       cursos: "Courses & certificates",
       habilidades: "Skills",
@@ -327,6 +349,7 @@ export const copy = {
         title: "Traeme Ropa",
         status: "Live",
         kicker: "Website",
+        demo: true,
         desc: "End-to-end demo of a clothing store. Browse the clothes on a wall you can drag, buy with a test payment, and run everything from the owner's counter. It doesn't sell or charge anything.",
         points: [
           "Draggable wall of clothes, filtered from the search",
@@ -343,6 +366,7 @@ export const copy = {
         title: "Car Store",
         status: "Live",
         kicker: "Website",
+        demo: true,
         desc: "Online store for a car dealership with new and used cars, trade-ins, installments and online checkout. It is a demo: the dealership, prices and stock are made up.",
         points: [
           "Catalog with search and filters by price, body type, brand, gearbox and power",
@@ -359,6 +383,7 @@ export const copy = {
         title: "Perfume Store",
         status: "Live",
         kicker: "Website",
+        demo: true,
         desc: "Online store for perfumes and decants, with fifteen perfumes standing on shelves along with their notes. It is a demo: prices and stock are made up, and it does not represent the brands.",
         points: [
           "Search that adds notes, brands and scents as chips and understands typos",
@@ -372,6 +397,23 @@ export const copy = {
         tags: ["JavaScript", "HTML", "CSS"],
         image: "/projects/perfumes.png",
         live: "https://perfumes.lucianodelapena.com/",
+      },
+      {
+        title: "iPhone Store",
+        status: "Live",
+        kicker: "Website",
+        demo: true,
+        desc: "Online store for new and used iPhones, with your own iPhone as part of the payment. It is a demo: the store, prices and stock are made up.",
+        points: [
+          "Every iPhone is shown whole on its own color, and grows into its page when tapped",
+          "Filters by new or used, model, storage, battery and price, plus search",
+          "Used phones show their battery health, with each mark pointed out on the photo",
+          "Quote for your iPhone, from the 11 onwards, taken off the total",
+          "Installments, pickup or delivery, and a simulated checkout from start to finish",
+        ],
+        tags: ["JavaScript", "HTML", "CSS"],
+        image: "/projects/iphones.png",
+        live: "https://tienda-iphones-five.vercel.app/",
       },
       {
         title: "La Esquina",

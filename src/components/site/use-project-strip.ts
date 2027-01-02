@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useLayoutEffect, useRef, useState } from "react";
 
 const RATIO = 1055 / 1920;
 const GAP = 16;
@@ -10,15 +10,17 @@ const clamp = (v: number, min: number, max: number) => Math.max(min, Math.min(ma
  * Tira de proyectos. `pos` es el punto de la tira (en miniaturas) que queda bajo el mouse, o en el
  * centro de la pantalla en celular. Los tamaños salen de la distancia a `pos` y la tira se ancla
  * ahí, así la miniatura activa siempre queda debajo del puntero y no parpadea al crecer.
+ * `part` es el ancho de cada miniatura en reposo (parte de la tira) y `boost` cuánto crece.
  */
-export function useProjectStrip(count: number) {
+export function useProjectStrip(count: number, { part = 0.18, boost: grown = 1.2 } = {}) {
   const stageRef = useRef<HTMLElement>(null);
   const trackRef = useRef<HTMLUListElement>(null);
   const focusRef = useRef<(i: number) => void>(() => {});
   const [active, setActive] = useState(0);
   const [ready, setReady] = useState(false);
 
-  useEffect(() => {
+  // Antes de pintar: al cambiar de grupo las miniaturas nuevas ya salen en su lugar.
+  useLayoutEffect(() => {
     const stage = stageRef.current;
     const track = trackRef.current;
     if (!stage || !track) return;
@@ -54,7 +56,13 @@ export function useProjectStrip(count: number) {
       const span = horizontal ? width - GAP : height;
       // Si la tira entra entera (pantallas enormes) queda centrada.
       let at = total <= span ? (span - total) / 2 : now.t * span - before;
-      if (horizontal) at += GAP;
+      if (horizontal) {
+        at += GAP;
+        // La primera y la última, ya agrandadas, se corren hacia adentro hasta verse enteras.
+        const first = Math.max(0, GAP - at) * clamp((1 - pos) * 2, 0, 1);
+        const over = Math.max(0, at + total - GAP - span) * clamp((pos - count + 1) * 2, 0, 1);
+        at += first - over;
+      }
       // En la columna, que no pise el título ni el texto de abajo.
       else at = Math.max(0, Math.min(at, height - total));
       items.forEach((el, i) => {
@@ -96,8 +104,8 @@ export function useProjectStrip(count: number) {
     const measure = () => {
       const horizontal = wide.matches;
       width = track.clientWidth;
-      base = horizontal ? width * 0.18 : Math.min(width * 0.44, 320);
-      boost = horizontal ? 1.2 : 1;
+      base = horizontal ? width * part : Math.min(width * 0.44, 320);
+      boost = horizontal ? grown : 1;
       if (horizontal) {
         track.style.height = "";
       } else {
@@ -133,6 +141,7 @@ export function useProjectStrip(count: number) {
       }
     };
 
+    setActive(0);
     measure();
     setReady(true);
     const ro = new ResizeObserver(measure);
@@ -149,7 +158,7 @@ export function useProjectStrip(count: number) {
       stage.removeEventListener("pointermove", onMove);
       stage.removeEventListener("pointerleave", onLeave);
     };
-  }, [count]);
+  }, [count, part, grown]);
 
   const focusItem = useCallback((i: number) => focusRef.current(i), []);
   return { stageRef, trackRef, active, ready, focusItem };
