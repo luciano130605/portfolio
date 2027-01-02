@@ -172,7 +172,7 @@ export const copy = {
         ],
         tags: ["React", "JavaScript", "Vite", "CSS"],
         image: "/projects/iphones.png",
-        live: "https://tienda-iphones-five.vercel.app/",
+        live: "https://iphones.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
@@ -413,7 +413,7 @@ export const copy = {
         ],
         tags: ["React", "JavaScript", "Vite", "CSS"],
         image: "/projects/iphones.png",
-        live: "https://tienda-iphones-five.vercel.app/",
+        live: "https://iphones.lucianodelapena.com/",
       },
       {
         title: "La Esquina",
